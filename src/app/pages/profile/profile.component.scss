@@ -1,0 +1,265 @@
+.bg {
+    background-position: center !important;
+    background-repeat  : no-repeat !important;
+    background-size    : contain !important;
+}
+
+.divImg {
+    width : 100%;
+    height: 100%;
+}
+
+.divImg1 {
+    width : 205px;
+    height: 122px;
+}
+
+.baseClass1 {
+    min-width: 200px;
+}
+
+.bio {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size  : 14px;
+    margin     : 0;
+}
+
+.centerLogo {
+    width       : 95px;
+    position    : relative;
+    top         : 47px;
+    display     : block;
+    margin-left : auto;
+    margin-right: auto;
+}
+
+.capitalize {
+    text-transform: uppercase
+}
+
+.profileImg {
+    margin-left  : auto;
+    margin-right : auto;
+    display      : block;
+    position     : relative;
+    width        : 120px;
+    height       : 120px;
+    object-fit   : cover;
+    border-radius: 50%;
+    margin-top   : -40px;
+}
+
+.profileName {
+    font-weight: 600;
+    font-size  : 20px !important;
+    line-height: 31px;
+    font-size  : 28px;
+    text-align : center;
+}
+
+.profileText {
+    font-weight: 400;
+    font-size  : 18px;
+    line-height: 22px;
+}
+
+.timing {
+    width        : 186px;
+    height       : 37px;
+    margin-left  : auto;
+    margin-right : auto;
+    background   : rgba(76, 175, 80, 0.2);
+    border-radius: 10px;
+}
+
+.timing2 {
+    width        : 186px;
+    height       : 37px;
+    margin-left  : auto;
+    margin-right : auto;
+    background   : #DDE2E5;
+    border-radius: 10px;
+}
+
+.timingText {
+    font-weight: 400;
+    font-size  : 15px;
+    line-height: 36px;
+    text-align : center;
+    color      : #4CAF50;
+}
+
+.timingText2 {
+    font-weight: 400;
+    font-size  : 15px;
+    line-height: 34px;
+    text-align : center;
+    color      : #201E21;
+}
+
+.btn-secondary {
+    background   : #B6996C !important;
+    color        : white;
+    border       : 0px !important;
+    border-radius: 8px !important;
+    // width: 166px;
+    width        : 186px;
+    height       : 36px;
+    font-weight  : 400 !important;
+    font-size    : 15px !important;
+    line-height  : 22px !important;
+}
+
+.card {
+    background   : #F9FAFC !important;
+    border       : 1px solid #DDE2E5 !important;
+    border-radius: 10px !important;
+}
+
+.card-text {
+    font-weight: 400;
+    font-size  : 20px;
+    line-height: 18px;
+}
+
+.heading {
+    font-size: 16px;
+
+}
+
+.socialMedia {
+    font-size: 15px;
+}
+
+.sIcon {
+    width: 20px !important;
+}
+
+.downloadIcon {
+    width: 12px !important;
+}
+
+.marlef {
+    margin-left: 32px;
+}
+
+.website {
+    font-size: 16px;
+}
+
+.thSize {
+    font-size: 15px;
+}
+
+.inline {
+    display : flex;
+    overflow: auto;
+}
+
+.tdSize {
+    font-size: 13px;
+}
+
+.socialCard {
+    background   : #FFFFFF;
+    box-shadow   : 0px 4px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 5px;
+}
+
+.box {
+    padding: -10px !important;
+}
+
+td {
+    color: #868F96;
+}
+
+.poweredLogo {
+    width        : 80px;
+    margin-bottom: 4px;
+}
+
+.poweredNFC {
+    width      : 10px;
+    margin-left: 7px;
+}
+
+.marRight {
+    margin-right: 4px;
+}
+
+.padding {
+    padding: 25px;
+}
+
+
+//ceva css starts from here
+.btn-secondary1 {
+    background   : #e1261c !important;
+    color        : white;
+    border       : 0px !important;
+    border-radius: 8px !important;
+    width        : 186px;
+    height       : 36px;
+    font-weight  : 400 !important;
+    font-size    : 15px !important;
+    line-height  : 22px !important;
+    font-family  : Arial;
+}
+
+.heading1 {
+    font-size  : 16px;
+    font-family: 'Nunito Sans', sans-serif;
+
+}
+
+.socialMedia1 {
+    font-size  : 15px;
+    font-family: Arial;
+}
+
+.profileName1 {
+    font-weight: 700;
+    color      : black;
+    font-size  : 20px !important;
+    line-height: 31px;
+    font-size  : 28px;
+    text-align : center;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.profileText1 {
+    font-weight: 400;
+    font-size  : 18px;
+    line-height: 22px;
+    font-family: Arial;
+
+}
+
+
+.card1 {
+    background   : #ffffff !important;
+    border       : 1px solid #1D4299 !important;
+    border-radius: 0px !important;
+    color        : #1D4299;
+    box-shadow   : none !important;
+}
+
+.Image40Width {
+    width: 40% !important;
+}
+
+.Image50Width {
+    width: 50% !important;
+}
+
+.Image60Width {
+    width: 60% !important;
+}
+
+
+@media screen and (min-width:800px) {
+    .baseClass {
+        max-width: 800px;
+    }
+}

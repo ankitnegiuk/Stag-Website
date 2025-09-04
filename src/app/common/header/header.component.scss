@@ -1,0 +1,40 @@
+.navbar {
+    background: transparent;
+    background: #00000099;
+}
+
+// .logo {
+//     width: 160px;
+// }
+
+.btn-secondary {
+    background: rgba(0, 0, 0, 0) !important;
+    color     : white;
+    border    : 0px;
+}
+
+.large {
+    width: 70px;
+}
+
+.btn-light {
+    border-radius: 10px !important;
+}
+
+.sticky {
+    position: fixed;
+    top     : 0;
+    width   : 100%;
+}
+
+.active {
+    border-bottom: 2px solid #FFFFFF;
+}
+
+.downArrow {
+    font-size: 13px;
+}
+
+.custom-toggler.navbar-toggler {
+    border-color: rgb(255, 102, 203);
+}

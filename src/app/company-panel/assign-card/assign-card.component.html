@@ -1,0 +1,30 @@
+<h2 class="modal-title text-center">{{'COMPANYPANEL.ASSIGNTO' | translate}}</h2>
+<hr style="background-color: #DDE2E5;">
+<div>
+    <form [formGroup]="assignForm">
+        <div class="mb-4">
+            <label for="exampleInputEmail1" class="form-label"><b>{{'COMPANYPANEL.EMAIL' | translate}}</b></label>
+            <input type="email" class="form-control" formControlName="email">
+            <div *ngIf="f1['email'].touched && f1['email'].invalid" class="error">
+                <div *ngIf="f1['email'].errors && f1['email'].errors['required']">{{'COMPANYPANEL.EMAILREQ' | translate}}</div>
+                <div *ngIf="f1['email'].errors && f1['email'].errors['email']">{{'COMPANYPANEL.EMAILVALID' | translate}}</div>
+            </div>
+        </div>
+        <div class="mb-4">
+            <label for="exampleInputEmail1" class="form-label"><b>{{'COMPANYPANEL.ROLE' | translate}}</b></label>
+            <select class="form-select form-control" formControlName="role" aria-label="Default select example">
+                <option value="" selected>{{'COMPANYPANEL.SELECTROLE' | translate}}</option>
+                <option value="1">{{'COMPANYPANEL.ROLEUSER' | translate}}</option>
+                <option value="2">{{'COMPANYPANEL.ROLEMANAGER' | translate}}</option>
+              </select>
+            <div *ngIf="f1['role'].touched && f1['role'].invalid" class="error">
+                <div *ngIf="f1['role'].errors && f1['role'].errors['required']">{{'COMPANYPANEL.SELECTROLEREQ' | translate}}</div>
+            </div>
+            <div class="my-3 text-left" style="font-weight: 500;">{{'COMPANYPANEL.USERTEXT' | translate}}</div>
+            <div class="my-3 text-left" style="font-weight: 500;">{{'COMPANYPANEL.MANAGERTEXT' | translate}}</div>
+        </div>
+        <div>
+            <button type="button" class="btn btn-dark doneBtn mb-4" [disabled]="assignForm.invalid" (click)="assignRole()" data-bs-dismiss="modal">{{'COMPANYPANEL.DONE' | translate}}</button>
+        </div>
+    </form>
+</div>

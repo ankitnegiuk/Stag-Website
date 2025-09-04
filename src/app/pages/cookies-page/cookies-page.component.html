@@ -1,0 +1,12 @@
+<div class="px-1" *ngIf="this.lang == 'en'">
+    <div class="row text-center">
+        <div class="col-sm-9">
+            <div class="head">{{'COOKIES.THISWEBSITE' | translate}}</div>
+            <span>{{'COOKIES.WEUSECOOKIES' | translate}}</span> <span class="fw-bold point" (click)="redirect1()"> {{'COOKIES.TERMSANDCONDITIONS' | translate}}</span>
+        </div>
+        <div class="col-sm-3 mb-2 mt-4">
+            <button class="btn btn-outline-dark mx-3 mb-2" (click)="redirect2()">{{'COOKIES.PRIVACY' | translate}}</button>
+            <button class="btn btn-dark mb-2" (click)="accept()">{{'COOKIES.ACCEPT' | translate}}</button>
+        </div>
+    </div>
+</div>

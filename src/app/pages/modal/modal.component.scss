@@ -1,0 +1,37 @@
+.emailText {
+    color: #2C71F6;
+    text-align: center;
+}
+
+.contactImg {
+    width: 300px!important;
+}
+
+.btn-dark {
+    width: 131px;
+}
+
+.doneBtn {
+    width: 100%;
+}
+
+.modal-content {
+    margin-top: 100px!important;
+}
+
+.modalText {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+@media (max-width: 333px) {
+    .contactImg {
+        width: 150px !important;
+    }
+}
+
+@media (max-width: 465px) {
+    .contactImg {
+        width: 230px!important;
+    }
+}

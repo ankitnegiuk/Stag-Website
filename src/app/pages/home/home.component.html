@@ -1,0 +1,188 @@
+<div class="main">
+    <app-header (language)="languageChange($event)"></app-header>
+    <div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="header-left">
+                        <h2 class="heading" [translate]="'HOME.EASILYCREATE'"></h2>
+                        <h3 class="download" [translate]="'HOME.DOWNLOADOURAPP'"></h3>
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6"><img src="./../../../assets/apple store.webp"
+                                    class="app mb-3 point" alt="apple store image" (click)="appStore()"></div>
+                            <div class="col-lg-6 col-md-6 col-sm-6"><img src="./../../../assets/play store.webp"
+                                    class="app point" alt="playstore image" (click)="playStore()"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <img src="./../../../assets/home page/phone card.webp" class="mobile" alt="phone card image">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="dots">
+    <div class="container-fluid">
+        <h1 class="text-center whyChosse pt-5 pb-1" [translate]="'HOME.WHYCHOOSESTAGCARD'"></h1>
+        <div class="container">
+            <div class="text-center whyChosseText pb-3" [translate]="'HOME.WHYCHOOSESTAGCARDTEXT'"></div>
+        </div>
+        <div class="row px-4 pt-4 pb-2 justify-content-evenly">
+            <div class="col-lg-3 col-md-3 col-sm-12 smallBox text-center p-5 mb-5">
+                <div> <img src="./../../../assets/home page/cards/qr-code 1.webp" width="50px" alt="QR"> </div>
+                <div class="mt-4 card-text" [translate]="'HOME.WHYCHOSSE1'"></div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-12 smallBox text-center p-5 mb-5">
+                <div> <img src="./../../../assets/home page/cards/digital-card 1.webp" width="50px" alt="digital card">
+                </div>
+                <div class="mt-4 card-text" [translate]="'HOME.WHYCHOSSE2'"></div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-12 smallBox text-center p-5 mb-5 btm">
+                <div> <img src="./../../../assets/home page/cards/social-media-con 1.webp" width="50px"
+                        alt="social media"> </div>
+                <div class="mt-4 card-text" [translate]="'HOME.WHYCHOSSE3'"></div>
+            </div>
+        </div>
+        <div class="row px-4 pb-4 pt-2 justify-content-evenly">
+            <div class="col-lg-3 col-md-3 col-sm-12 smallBox text-center p-5 mb-5">
+                <div> <img src="./../../../assets/home page/cards/work 1.webp" width="50px" alt="work image"> </div>
+                <div class="mt-4 card-text" [translate]="'HOME.WHYCHOSSE4'"></div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-12 smallBox text-center p-5 mb-5">
+                <div> <img src="./../../../assets/home page/cards/upload-dc 1.webp" width="50px" alt="upload image">
+                </div>
+                <div class="mt-4 card-text" [translate]="'HOME.WHYCHOSSE5'"></div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-12 smallBox text-center p-5 mb-5">
+                <div> <img src="./../../../assets/home page/cards/share 1.webp" width="50px" alt="share image"> </div>
+                <div class="mt-4 card-text" [translate]="'HOME.WHYCHOSSE6'">
+                </div>
+            </div>
+        </div>
+        <div class="text-center pb-5">
+            <button type="button" class="btn btn-dark px-3 py-2" [translate]="'HOME.GETYOURSNOW'"
+                routerLink="/shop-now/1"></button>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <h1 class="text-center whyChosse py-5" [translate]="'HOME.HOWITWORKS'"></h1>
+    <div class="row mb-5 text-center justify-content-evenly">
+        <div class="col-lg-3 col-md-3 col-sm-3 mb-4">
+            <div class="mb-5"><img src="./../../../assets/home page/cards.webp" class="section3Images mt-5"
+                    alt="cards image">
+            </div>
+            <div class="mt-3 s3-head" [translate]="'HOME.HOWITWORKS1'"></div>
+            <div class="mt-3 s3-text text-center" [translate]="'HOME.HOWITWORKS1TEXT'"></div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-3 mb-4">
+            <div><img src="./../../../assets/home page/phone.webp" class="section3Images1" alt="phone image"></div>
+            <div class="mt-3 s3-head" [translate]="'HOME.HOWITWORKS2'"></div>
+            <div class="mt-3 s3-text text-center" [translate]="'HOME.HOWITWORKS2TEXT'"></div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-3">
+            <div class="mb-5"><img src="./../../../assets/home page/tap and share.webp" class="section3Images2 mt-5"
+                    alt="tap and share image"></div>
+            <div class="mt-3 s3-head" [translate]="'HOME.HOWITWORKS3'"></div>
+            <div class="mt-3 s3-text text-center" [translate]="'HOME.HOWITWORKS3TEXT'"></div>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <h1 class="text-center whyChosse pt-5 pb-1" [translate]="'HOME.STAGOPTIONS'"></h1>
+    <div class="text-center whyChosseText pb-5" [translate]="'HOME.STAGOPTIONSTEXT'"></div>
+    <div class="row mb-4">
+        <div class="col-lg-6 col-md-6 col-sm-12">
+            <span style="color:#B6996C" [translate]="'HOME.CUSTOMPRODUCTS'"></span>
+            <hr class="mt-1">
+            <h1 class="whyChosse" [translate]="'HOME.CUSTOMPRODUCTS1'"></h1>
+            <p class="cardOptionsText" [translate]="'HOME.CUSTOMPRODUCTS2'"></p>
+            <div class="mt-4 mb-5"><button type="button" class="btn btn-dark px-3 py-2" [translate]="'HOME.VIEWMORE'"
+                    routerLink="/shop-now/3"></button></div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 text-center text-lg-end text-md-end">
+            <img src="./../../../assets/card 2.webp" class="mt-5 borderShadow radius" alt="card image" width="300px">
+        </div>
+    </div>
+    <div class="row mb-4 ">
+        <div class="col-lg-6 col-md-6 col-sm-12  text-center text-lg-start text-md-start">
+            <img src="./../../../assets/home page/card option 2.webp" class="mt-5 mb-5" alt="card image" width="300px">
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12">
+            <span style="color:#B6996C" [translate]="'HOME.STANDARDPRODUCTS'"></span>
+            <hr class="mt-1">
+            <h1 class="whyChosse" [translate]="'HOME.STANDARDPRODUCTS1'"></h1>
+            <p class="cardOptionsText" [translate]="'HOME.STANDARDPRODUCTS2'"></p>
+            <div class="mt-4 mb-5"><button type="button" class="btn btn-dark px-3 py-2" [translate]="'HOME.VIEWMORE'"
+                    routerLink="/shop-now/4"></button></div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <h1 class="text-center whyChosse py-5" [translate]="'HOME.WHYCHOOSESTAG'"></h1>
+    <div class="row mx-3 text-center justify-content-evenly">
+        <div class="col-lg-3 col-md-3 col-sm-3 whychoose mb-5">
+            <div class="mt-4 mb-3">
+                <img src="./../../../assets/home page/why chosse 1.webp" class="whychooseImg" alt="whychoose Image">
+            </div>
+            <h2 class="fw-bolder" [translate]="'HOME.WHYCHOOSESTAG1'"></h2>
+            <h4 class="fw-bold mb-4" [translate]="'HOME.WHYCHOOSESTAG1TEXT'"></h4>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-3 whychoose mb-5">
+            <div class="mt-5 mb-5">
+                <img src="./../../../assets/home page/why chosse 2.webp" class="whychooseImg" alt="whychoose Image">
+            </div>
+            <h2 class="fw-bolder mt-5" [translate]="'HOME.WHYCHOOSESTAG2'"></h2>
+            <h4 class="fw-bold mb-4" [translate]="'HOME.WHYCHOOSESTAG2TEXT'"></h4>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-3 whychoose mb-5">
+            <div class="mt-5">
+                <img src="./../../../assets/home page/why chosse 3.webp" class="whychooseImg" alt="whychoose Image">
+            </div>
+            <h2 class="fw-bolder mt-5" style="margin-top: 80px!important;" [translate]="'HOME.WHYCHOOSESTAG3'"></h2>
+            <h4 class="fw-bold mb-4" [translate]="'HOME.WHYCHOOSESTAG3TEXT'"></h4>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <h1 class="text-center whyChosse pt-5 mb-5" [translate]="'HOME.COMPANIES'"></h1>
+    <owl-carousel-o [options]="customOptions">
+        <ng-template carouselSlide>
+            <div class="aheadBox mx-2">
+                <img src="./../../../assets/home page/ahead 1.webp" class="aheadImg" alt="aheadImg">
+            </div>
+        </ng-template>
+        <ng-template carouselSlide>
+            <div class="aheadBox mx-2">
+                <img src="./../../../assets/home page/ahead 2.webp" class="aheadImg" alt="aheadImg">
+            </div>
+        </ng-template>
+        <ng-template carouselSlide>
+            <div class="aheadBox mx-2">
+                <img src="./../../../assets/home page/ahead 3.webp" class="aheadImg" alt="aheadImg">
+            </div>
+        </ng-template>
+    </owl-carousel-o>
+</div>
+<div class="container mb-5">
+    <h1 class="text-center whyChosse pt-5 mb-5" [translate]="'HOME.FAQ'"></h1>
+    <div class="accordion" id="accordionExample">
+        <div class="accordion-item" *ngFor="let item of faq; let i = index">
+            <h2 class="accordion-header" [id]="'heading'+i">
+
+                <button class="accordion-button" [ngClass]="{ 'collapsed': i != 0 }" type="button"
+                    data-bs-toggle="collapse" [attr.data-bs-target]="'#collapse'+i" aria-expanded="true"
+                    [attr.aria-controls]="'collapse'+i">
+                    {{item.title}}
+                </button>
+            </h2>
+            <div [id]="'collapse'+i" class="accordion-collapse collapse" [ngClass]="{ 'show': i == 0 }"
+                [attr.aria-labelledby]="'heading'+i" data-bs-parent="#accordionExample">
+                <div class="accordion-body" [innerHTML]="redirect(item.description)">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>

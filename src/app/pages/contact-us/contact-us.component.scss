@@ -1,0 +1,84 @@
+.main {
+    background-image: url('./../../../assets/contact us/bg.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    // height: 100%;
+    object-fit: fill;
+}
+
+.heading {
+    font-weight: 400;
+    font-size: 35px;
+    line-height: 50px;
+}
+
+.headingText {
+    font-weight: 350;
+    font-size: 26px;
+    line-height: 40px;
+}
+
+.headingBtm {
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 50px;
+}
+
+.btn-dark {
+    background-color: black;
+    width: 100%;
+}
+
+.form-control {
+    padding: 8px;
+}
+
+.accordion-button {
+    font-weight: 400;
+    color: black;
+    background-color: #DBDBDB!important;
+    border-radius: 10px!important;
+}
+
+.accordion-item {
+    border: 0!important;
+}
+
+.show {
+    transition: 0.4s!important;
+}
+
+.whyChosse {
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 50px;
+}
+
+.form-check-input {
+    border: 1px solid black!important;
+    cursor: pointer;
+    background: transparent;
+}
+
+.form-check-input2 {
+    border: 1px solid white!important;
+    cursor: pointer;
+    background: black;
+}
+
+.form-check-label {
+    color: #4b4f52;
+    line-height: 22px;
+}
+
+.form-check-label2 {
+    color: #212324;
+    font-weight: 500;
+    line-height: 22px;
+}
+
+@media only screen and (max-width: 767px) {
+    .mt {
+        margin-top: -38px!important;
+    }
+}

@@ -1,0 +1,302 @@
+<div [ngClass]="{'main': type == 1 || type == 2}">
+    <app-header></app-header>
+</div>
+<section>
+    <!-- custom products -->
+    <div *ngIf="type == 1 || type == 3">
+        <div class="container">
+            <h1 class="text-center mt-5" style="font-size: 40px;">{{'SHOPNOW.CUSTOMPRODUCTS' | translate}}</h1>
+            <hr class="mb-5">
+        </div>
+        <h1 class="text-center mt-5" style="font-size: 30px;">{{'SHOPNOW.CHOOSELAYOUT' | translate}}</h1>
+        <div class="container">
+            <div class="row cardsPosition">
+                <div class="col-sm-12 col-md-5 col-lg-4" *ngFor="let data of productData?.customProduct">
+                    <div class="slider-box3 my-5 mx-2 text-white text-center">
+                        <div class="mt-4">
+                            <div class="customCard">
+                                <div class="top" *ngFor="let i of [1,2,3]" [ngClass]="getOuterClass(i)">
+                                    <div class="nfc" *ngIf="CheckPosition(i,'nfcPosition',data)"
+                                        [ngClass]="CheckPosition(i,'nfcPosition',data)">
+                                        <img src="./../../../assets/buy now/wifi.png" alt="" [ngClass]="{'vabtm':i==3}">
+                                    </div>
+
+                                    <div class="name" *ngIf="CheckPosition(i,'namePosition',data)"
+                                        [ngClass]="CheckPosition(i,'namePosition',data)">
+                                        <span [ngClass]="{'lh':i == 3}">Your Name</span>
+                                    </div>
+
+                                    <div class="logo" *ngIf="CheckPosition(i,'logoPosition',data)"
+                                        [ngClass]="CheckPosition(i,'logoPosition',data)">
+                                        <img src="./../../../assets/buy now/stag.webp" width="100px" alt=""
+                                            [ngClass]="{'vabtm':i==3}">
+                                    </div>
+
+                                    <div class="qr" *ngIf="CheckPosition(i,'QRPosition',data)"
+                                        [ngClass]="CheckPosition(i,'QRPosition',data)">
+                                        <img src="./../../../assets/buy now/qr.webp" width="45px" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <h2 class="mt-5">{{data.heading}}</h2>
+                        <div class="description">
+                            <app-read-more [text]="data.description" [maxLength]="14"></app-read-more>
+                        </div> -->
+
+                        <div class="fs-6 mt-5" *ngIf="currency == 'PLN'"><span *ngIf="data.discountPrice > 0"
+                                style="text-decoration: line-through;">{{data.plnPrice}} {{currency}}</span>
+                            {{(data.plnPrice-(data.plnPrice * (data.discountPrice / 100))) | number : '1.2-2'}}
+                            {{currency}}</div>
+                        <div class="fs-6 mt-5" *ngIf="currency == 'EUR'"><span *ngIf="data.discountPrice > 0"
+                                style="text-decoration: line-through;">{{data.price}} {{currency}}</span>
+                            {{(data.price-(data.price * (data.discountPrice / 100))) | number : '1.2-2'}} {{currency}}
+                        </div>
+                        <div class="fs-6 mt-5" *ngIf="currency == 'USD'"><span *ngIf="data.discountPrice > 0"
+                                style="text-decoration: line-through;">{{data.usdPrice}} {{currency}}</span>
+                            {{(data.usdPrice-(data.usdPrice * (data.discountPrice / 100))) | number : '1.2-2'}}
+                            {{currency}}</div>
+
+
+                        <div class="mt-1 mb-3">({{'SHOPNOW.INCLUDINGTAX' | translate}})</div>
+                        <a class="btn btn-light rounded-pill mb-4" (click)="sendDescription(data.description)"
+                            routerLink="/buy-now/1-{{data._id}}"
+                            (click)="savePrice((data.plnPrice-(data.plnPrice * (data.discountPrice / 100))),(data.price-(data.price * (data.discountPrice / 100))),(data.usdPrice-(data.usdPrice * (data.discountPrice / 100))))">{{'SHOPNOW.BUYNOW'
+                            | translate}}</a>
+                    </div>
+                </div>
+            </div>
+            <div class="p-2">
+                <p class="buyNowText">{{'SHOPNOW.CUSTOMDESCRIPTION' | translate}} </p>
+            </div>
+        </div>
+    </div>
+    <!-- standard products -->
+    <div *ngIf="type == 1 || type == 4">
+        <div class="container">
+            <h1 class="text-center mt-5" style="font-size: 40px;">{{'SHOPNOW.STANDARDPRODUCTS' | translate}}</h1>
+            <hr class="mb-5">
+        </div>
+        <h1 class="text-center mt-5" style="font-size: 30px;">{{'SHOPNOW.CHOOSELAYOUT' | translate}}</h1>
+        <div class="container">
+            <div class="row cardsPosition">
+                <div class="col-lg-4 col-md-5 col-sm-12 text-center my-auto"
+                    *ngFor="let data of productData?.standardProduct">
+                    <div class="slider-box3 my-5 text-white text-center">
+                        <div class="mt-4">
+                            <div class="customCard">
+                                <div class="top" *ngFor="let i of [1,2,3]" [ngClass]="getOuterClass(i)">
+                                    <div class="nfc" *ngIf="CheckPosition(i,'nfcPosition',data)"
+                                        [ngClass]="CheckPosition(i,'nfcPosition',data)">
+                                        <img src="./../../../assets/buy now/wifi.png" alt="nfc image"
+                                            [ngClass]="{'vabtm':i==3}">
+                                    </div>
+
+                                    <div class="name" *ngIf="CheckPosition(i,'namePosition',data)"
+                                        [ngClass]="CheckPosition(i,'namePosition',data)">
+                                        <span [ngClass]="{'lh':i == 3}">Your Name</span>
+                                    </div>
+
+                                    <div class="logo" *ngIf="CheckPosition(i,'logoPosition',data)"
+                                        [ngClass]="CheckPosition(i,'logoPosition',data)">
+                                        <img src="./../../../assets/buy now/stag.webp" width="100px" alt="stag image"
+                                            [ngClass]="{'vabtm':i==3}">
+                                    </div>
+
+                                    <div class="qr" *ngIf="CheckPosition(i,'QRPosition',data)"
+                                        [ngClass]="CheckPosition(i,'QRPosition',data)">
+                                        <img src="./../../../assets/buy now/qr.webp" width="45px" alt="qr image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <h2 class="mt-5">{{data.heading}}</h2>
+                        <div class="description">
+                            <app-read-more [text]="data.description" [maxLength]="14"></app-read-more>
+                        </div> -->
+
+                        <div class="fs-6 mt-5" *ngIf="currency == 'PLN'"><span *ngIf="data.discountPrice > 0"
+                                style="text-decoration: line-through;">{{data.plnPrice}} {{currency}}</span>
+                            {{(data.plnPrice-(data.plnPrice * (data.discountPrice / 100))) | number : '1.2-2'}}
+                            {{currency}}</div>
+                        <div class="fs-6 mt-5" *ngIf="currency == 'EUR'"><span *ngIf="data.discountPrice > 0"
+                                style="text-decoration: line-through;">{{data.price}} {{currency}}</span>
+                            {{(data.price-(data.price * (data.discountPrice / 100))) | number : '1.2-2'}} {{currency}}
+                        </div>
+                        <div class="fs-6 mt-5" *ngIf="currency == 'USD'"><span *ngIf="data.discountPrice > 0"
+                                style="text-decoration: line-through;">{{data.usdPrice}} {{currency}}</span>
+                            {{(data.usdPrice-(data.usdPrice * (data.discountPrice / 100))) | number : '1.2-2'}}
+                            {{currency}}</div>
+
+                        <div class="mt-1 mb-3">({{'SHOPNOW.INCLUDINGTAX' | translate}})</div>
+                        <button class="btn btn-light rounded-pill mb-4" (click)="sendDescription(data.description)"
+                            routerLink="/buy-now/2-{{data._id}}"
+                            (click)="savePrice((data.plnPrice-(data.plnPrice * (data.discountPrice / 100))),(data.price-(data.price * (data.discountPrice / 100))),(data.usdPrice-(data.usdPrice * (data.discountPrice / 100))))">{{'SHOPNOW.BUYNOW'
+                            | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-2 mb-4">
+                <p class="buyNowText pb-2">{{'SHOPNOW.STANDARDDESCRIPTION' | translate}} </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section *ngIf="type == 2">
+    <!-- Impersonal Products -->
+    <div class="container">
+        <h1 class="text-center mt-5" style="font-size: 40px;">{{'SHOPNOW.IMPERSONALPRODUCTS' | translate}}</h1>
+        <hr class="mb-4">
+    </div>
+    <h1 class="text-center mt-5" style="font-size: 30px;">{{'SHOPNOW.CHOOSELAYOUT' | translate}}</h1>
+    <div class="container">
+        <div class="row cardsPosition">
+            <div class="col-lg-4 col-md-5 col-sm-12" *ngFor="let data of productData?.impersonelProduct">
+                <div class="slider-box3 my-5 text-white text-center">
+                    <div class="mt-5">
+                        <div class="customCard">
+                            <div class="top" *ngFor="let i of [1,2,3]" [ngClass]="getOuterClass(i)">
+                                <div class="nfc" *ngIf="CheckPosition(i,'nfcPosition',data)"
+                                    [ngClass]="CheckPosition(i,'nfcPosition',data)">
+                                    <img src="./../../../assets/buy now/wifi.png" alt="nfc image"
+                                        [ngClass]="{'vabtm':i==3}">
+                                </div>
+
+                                <div class="logo" *ngIf="CheckPosition(i,'logoPosition',data)"
+                                    [ngClass]="CheckPosition(i,'logoPosition',data)">
+                                    <img src="./../../../assets/buy now/stag.webp" width="100px" alt="stag image"
+                                        [ngClass]="{'vabtm':i==3}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <h2 class="mt-5">{{data.heading}}</h2>
+                    <div class="description">
+                        <app-read-more [text]="data.description" [maxLength]="14"></app-read-more>
+                    </div> -->
+
+                    <div class="fs-6 mt-5" *ngIf="currency == 'PLN'"><span *ngIf="data.discountPrice > 0"
+                            style="text-decoration: line-through;">{{data.plnPrice}} {{currency}}</span>
+                        {{(data.plnPrice-(data.plnPrice * (data.discountPrice / 100))) | number : '1.2-2'}} {{currency}}
+                    </div>
+                    <div class="fs-6 mt-5" *ngIf="currency == 'EUR'"><span *ngIf="data.discountPrice > 0"
+                            style="text-decoration: line-through;">{{data.price}} {{currency}}</span>
+                        {{(data.price-(data.price * (data.discountPrice / 100))) | number : '1.2-2'}} {{currency}}</div>
+                    <div class="fs-6 mt-5" *ngIf="currency == 'USD'"><span *ngIf="data.discountPrice > 0"
+                            style="text-decoration: line-through;">{{data.usdPrice}} {{currency}}</span>
+                        {{(data.usdPrice-(data.usdPrice * (data.discountPrice / 100))) | number : '1.2-2'}} {{currency}}
+                    </div>
+
+                    <div class="mt-1 mb-3">({{'SHOPNOW.INCLUDINGTAX' | translate}})</div>
+                    <button class="btn btn-light rounded-pill mb-4" (click)="sendDescription(data.description)"
+                        routerLink="/buy-now/3-{{data._id}}"
+                        (click)="savePrice((data.plnPrice-(data.plnPrice * (data.discountPrice / 100))),(data.price-(data.price * (data.discountPrice / 100))),(data.usdPrice-(data.usdPrice * (data.discountPrice / 100))))">{{'SHOPNOW.BUYNOW'
+                        |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- personal products -->
+    <div class="container">
+        <h1 class="text-center mt-5" style="font-size: 40px;">{{'SHOPNOW.PERSONALPRODUCTS' | translate}}</h1>
+        <hr class="mb-5">
+    </div>
+    <h1 class="text-center mt-5" style="font-size: 30px;">{{'SHOPNOW.CHOOSELAYOUT' | translate}}</h1>
+    <div class="container">
+        <div class="row cardsPosition">
+            <div class="col-lg-4 col-md-5 col-sm-12" *ngFor="let data of productData?.personalProduct">
+                <div class="slider-box3 my-5 text-white text-center">
+                    <div class="mt-4">
+                        <div class="customCard">
+                            <div class="top" *ngFor="let i of [1,2,3]" [ngClass]="getOuterClass(i)">
+                                <div class="nfc" *ngIf="CheckPosition(i,'nfcPosition',data)"
+                                    [ngClass]="CheckPosition(i,'nfcPosition',data)">
+                                    <img src="./../../../assets/buy now/wifi.png" alt="nfc image"
+                                        [ngClass]="{'vabtm':i==3}">
+                                </div>
+
+                                <div class="name" *ngIf="CheckPosition(i,'namePosition',data)"
+                                    [ngClass]="CheckPosition(i,'namePosition',data)">
+                                    <span [ngClass]="{'lh':i == 3}">Your Name</span>
+                                </div>
+
+                                <div class="logo" *ngIf="CheckPosition(i,'logoPosition',data)"
+                                    [ngClass]="CheckPosition(i,'logoPosition',data)">
+                                    <img src="./../../../assets/buy now/stag.webp" width="100px" alt="stag image"
+                                        [ngClass]="{'vabtm':i==3}">
+                                </div>
+
+                                <div class="qr" *ngIf="CheckPosition(i,'QRPosition',data)"
+                                    [ngClass]="CheckPosition(i,'QRPosition',data)">
+                                    <img src="./../../../assets/buy now/qr.webp" width="45px" alt="qr image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <h2 class="mt-5">{{data.heading}}</h2>
+                    <div class="description">
+                        <app-read-more [text]="data.description" [maxLength]="14"></app-read-more>
+                    </div> -->
+
+                    <div class="fs-6 mt-5" *ngIf="currency == 'PLN'"><span *ngIf="data.discountPrice > 0"
+                            style="text-decoration: line-through;">{{data.plnPrice}} {{currency}}</span>
+                        {{(data.plnPrice-(data.plnPrice * (data.discountPrice / 100))) | number : '1.2-2'}} {{currency}}
+                    </div>
+                    <div class="fs-6 mt-5" *ngIf="currency == 'EUR'"><span *ngIf="data.discountPrice > 0"
+                            style="text-decoration: line-through;">{{data.price}} {{currency}}</span>
+                        {{(data.price-(data.price * (data.discountPrice / 100))) | number : '1.2-2'}} {{currency}}</div>
+                    <div class="fs-6 mt-5" *ngIf="currency == 'USD'"><span *ngIf="data.discountPrice > 0"
+                            style="text-decoration: line-through;">{{data.usdPrice}} {{currency}}</span>
+                        {{(data.usdPrice-(data.usdPrice * (data.discountPrice / 100))) | number : '1.2-2'}} {{currency}}
+                    </div>
+
+                    <div class="mt-1 mb-3">({{'SHOPNOW.INCLUDINGTAX' | translate}})</div>
+                    <button class="btn btn-light rounded-pill mb-4" (click)="sendDescription(data.description)"
+                        routerLink="/buy-now/4-{{data._id}}"
+                        (click)="savePrice((data.plnPrice-(data.plnPrice * (data.discountPrice / 100))),(data.price-(data.price * (data.discountPrice / 100))),(data.usdPrice-(data.usdPrice * (data.discountPrice / 100))))">{{'SHOPNOW.BUYNOW'
+                        |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container" *ngIf="type == 2">
+    <div class="row">
+        <div class="col-sm-8">
+            <div class="mb-3 mt-5 illustration">{{'SHOPNOW.IMPERSONALILLUSTRATION1' | translate}}</div>
+            <div class="mb-3 illustration">{{'SHOPNOW.IMPERSONALILLUSTRATION2' | translate}}</div>
+        </div>
+        <div class="col-sm-4">
+            <video class="animation my-4" autoplay playsinline loop muted>
+                <source src="/assets/shop now/personal card.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <hr class="my-3 HR">
+
+    <div class="row">
+        <div class="col-sm-4">
+            <video class="animation my-4" autoplay playsinline loop muted>
+                <source src="/assets/shop now/impersonal card.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="col-sm-8">
+            <div class="mb-3 mt-4 illustration">{{'SHOPNOW.PERSONALILLUSTRATION1' | translate}}</div>
+            <div class="mb-3 illustration">{{'SHOPNOW.PERSONALILLUSTRATION2' | translate}}</div>
+            <div class="mb-5 illustration">{{'SHOPNOW.PERSONALILLUSTRATION3' | translate}}</div>
+        </div>
+    </div>
+
+</div>
+
+<app-footer></app-footer>
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

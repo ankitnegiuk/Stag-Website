@@ -1,0 +1,33 @@
+.footer {
+    background-color: #B6996C;
+    color: white;
+}
+
+.appStore {
+    cursor: pointer;
+    margin-left: 15px;
+}
+
+.socialMedia {
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.space {
+    margin-right: 34px;
+}
+
+@media only screen and (max-width: 768px) {
+    .center {
+        text-align: center!important;
+    }
+    .appStore {
+        margin-bottom: 0px;
+    }
+}
+
+@media only screen and (max-width: 991px) {
+    .appStore {
+        margin-bottom: 10px;
+    }
+}

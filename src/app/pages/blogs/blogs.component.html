@@ -1,0 +1,52 @@
+<div class="main">
+    <app-header (language)="languageChange($event)"></app-header>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="header-left">
+                    <h2 class="heading shadows" [translate]="'BLOG.OURBLOG'"></h2>
+                    <h2 class="heading shadows" [translate]="'BLOG.OURTHOUGHTS'"></h2>
+                    <h2 class="heading shadows" [translate]="'BLOG.OURVIEW'"></h2>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="heading my-5 text-center">{{'BLOG.BLOGS' | translate}}</div>
+    <div class="row my-5" *ngIf="blogs?.length > 0">
+        <div class="col-sm-3 mb-4"
+            *ngFor="let item of blogs | paginate: {itemsPerPage: 8, currentPage: pageNo, totalItems: total}, let i = index">
+            <div class="card">
+                <img [src]="item?.image != 'undefined' && item?.image != 'null' ? ImgBaseUrl + item.image:'/assets/blog/bg default.webp'"
+                    class="card-img-top" alt="...">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="author"><i class="fa-regular fa-user me-2"
+                                    style="font-size: 18px;"></i>{{item.author}}</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="right author"><i class="fa-regular fa-calendar-days me-2"
+                                    style="font-size: 18px;"></i>{{item.createdAt | date:"dd-MM-yyyy"}}</div>
+                        </div>
+                    </div>
+                    <div class="card-title my-4">{{item.title}}</div>
+                    <p class="card-text discription mb-4">{{item.description}}</p>
+                    <div class="text-center">
+                        <button (click)="redirect(item._id)" class="btn btn-dark mb-3">{{'BLOG.READARTICLE' |
+                            translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <pagination-controls class="pagination" (pageChange)="pageChange($event)"></pagination-controls>
+    </div>
+    <div *ngIf="blogs?.length == 0" class="fs-3 text-center my-5">{{'BLOG.NOBLOGS' | translate}}</div>
+</div>
+<app-footer></app-footer>
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

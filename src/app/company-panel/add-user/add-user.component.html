@@ -1,0 +1,257 @@
+<div class="container-fluid mt-3" style="min-height: 100vh;">
+    <div class="card">
+        <div class="row px-4 pt-4 pb-2">
+            <div class="col-sm-8">
+                <div class="head mt-3" *ngIf="update == false">{{'COMPANYPANEL.ADDUSER' | translate}}</div>
+                <div class="head mt-3" *ngIf="update == true">{{'COMPANYPANEL.UPDATEUSER' | translate}}</div>
+            </div>
+            <div class="col-sm-4">
+                <div style="float: right;">
+                    <button *ngIf="update == false" class="btn btn-dark me-4 my-2" data-bs-toggle="modal"
+                        data-bs-target="#staticBackdrop">{{'COMPANYPANEL.UPLOADEXCEL' | translate}}</button>
+                    <button *ngIf="update == false" class="btn btn-dark" (click)="addUser()">{{'COMPANYPANEL.ADD' |
+                        translate}}</button>
+                    <button *ngIf="update == true" class="btn btn-dark" (click)="addUser()">{{'COMPANYPANEL.UPDATE' |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="px-4 pb-4">
+            <form [formGroup]="userForm">
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        <label class="form-label">{{'COMPANYPANEL.FIRSTNAME' | translate}}</label>
+                        <input type="text" formControlName="firstName" class="form-control">
+                        <div *ngIf="f['firstName'].touched && f['firstName'].invalid" class="error">
+                            <div *ngIf="f['firstName'].errors && f['firstName'].errors['required']">
+                                {{'COMPANYPANEL.FIRSTNAMEREQ' | translate}}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label class="form-label">{{'COMPANYPANEL.LASTNAME' | translate}}</label>
+                        <input type="text" formControlName="lastName" class="form-control">
+                        <div *ngIf="f['lastName'].touched && f['lastName'].invalid" class="error">
+                            <div *ngIf="f['lastName'].errors && f['lastName'].errors['required']">
+                                {{'COMPANYPANEL.LASTNAMEREQ' | translate}}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 mb-3">
+                        <label class="form-label">{{'COMPANYPANEL.COMPANYNAME' | translate}}</label>
+                        <input type="text" formControlName="companyName" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        <label class="form-label">{{'COMPANYPANEL.JOBPOS' | translate}}</label>
+                        <input type="text" formControlName="jobPosition" class="form-control">
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label class="form-label">{{'COMPANYPANEL.CITY' | translate}}</label>
+                        <input type="text" formControlName="city" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        <label class="form-label">{{'COMPANYPANEL.EMAILADDRESS' | translate}}</label>
+                        <input [readOnly]="update == true" type="text" formControlName="email" class="form-control"
+                            email />
+                        <div *ngIf="f['email'].touched && f['email'].invalid" class="error">
+                            <div *ngIf="f['email'].errors && f['email'].errors['required']">{{'COMPANYPANEL.EMAILREQ' |
+                                translate}}</div>
+                            <div *ngIf="f['email'].errors && f['email'].errors['pattern']">{{'COMPANYPANEL.EMAILVALID' |
+                                translate}}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 mb-4">
+                        <label class="form-label">{{'COMPANYPANEL.PHONENUMBER' | translate}}</label>
+                        <input type="text" formControlName="phone" class="form-control"
+                            (input)="onPhoneInputChange($event)" onKeyPress="if(this.value.length==16) return false;">
+                        <div *ngIf="f['phone'].touched && f['phone'].invalid" class="error">
+                            <div *ngIf="f['phone'].errors && f['phone'].errors['required']">
+                                {{'COMPANYPANEL.PHONENUMBERREQ' | translate}}</div>
+                            <div *ngIf="f['phone'].errors && f['phone'].errors['pattern']">
+                                {{'COMPANYPANEL.PHONENUMBERLIMIT' | translate}}</div>
+                            <div *ngIf="f['phone'].errors && f['phone'].errors['invalidInput']">
+                                {{'COMPANYPANEL.PHONENUMBERINVALID' | translate}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 mb-3">
+                        <label class="form-label">{{'COMPANYPANEL.BIO' | translate}}</label>
+                        <textarea name="textarea" id="textarea" formControlName="bio" cols="30" name="bio"
+                            rows="4"></textarea>
+                    </div>
+                </div>
+                <h2 class="socialHeading">{{'COMPANYPANEL.SOCIALMEDIALINKS' | translate}}</h2>
+                <div class="row">
+                    <div class="col-sm-4 mb-4">
+                        <label class="form-label">Facebook</label>
+                        <input type="text" formControlName="faceBook" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-3">
+                        <label class="form-label">WhatsApp</label>
+                        <input type="text" formControlName="whatsApp" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-4">
+                        <label class="form-label">Instagram</label>
+                        <input type="text" formControlName="instagram" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 mb-3">
+                        <label class="form-label">LinkedIn</label>
+                        <input type="text" formControlName="linkedIn" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-4">
+                        <label class="form-label">PayPal</label>
+                        <input type="text" formControlName="payPal" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-3">
+                        <label class="form-label">Twitter</label>
+                        <input type="text" formControlName="twitter" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 mb-4">
+                        <label class="form-label">Spotify</label>
+                        <input type="text" formControlName="spotify" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-3">
+                        <label class="form-label">Pinterest</label>
+                        <input type="text" formControlName="pinterest" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-4">
+                        <label class="form-label">Soundcloud</label>
+                        <input type="text" formControlName="soundcloud" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 mb-3">
+                        <label class="form-label">Discord</label>
+                        <input type="text" formControlName="discord" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-4">
+                        <label class="form-label">Tiktok</label>
+                        <input type="text" formControlName="tiktok" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-3">
+                        <label class="form-label">Twitch</label>
+                        <input type="text" formControlName="twitch" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 mb-4">
+                        <label class="form-label">Booking.com</label>
+                        <input type="text" formControlName="bookingCom" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-3">
+                        <label class="form-label">Tripadvisor</label>
+                        <input type="text" formControlName="tripadvisor" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-4">
+                        <label class="form-label">Airbnb</label>
+                        <input type="text" formControlName="airBnb" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 mb-4">
+                        <label class="form-label">Snapchat</label>
+                        <input type="text" formControlName="snapChat" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-4">
+                        <label class="form-label">Reddit</label>
+                        <input type="text" formControlName="reddit" class="form-control">
+                    </div>
+                    <div class="col-sm-4 mb-3">
+                        <label class="form-label">Myspace</label>
+                        <input type="text" formControlName="mySpace" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 mb-4">
+                        <label class="form-label">Website</label>
+                        <input type="text" formControlName="website" class="form-control">
+                    </div>
+                </div>
+            </form>
+            <div class="row">
+                <div class="col-sm-6 text-center mb-3">
+                    <h3 class="">{{'COMPANYPANEL.UPLOADBANNER' | translate}}</h3>
+                    <div>
+                        <label class="hoverable" for="fileInput2">
+                            <img *ngIf="!showApiBanner"
+                                [ngClass]="{'uploadImg':!showCloseBanner,'customBanner':showCloseBanner}"
+                                [src]="bannerURL ? bannerURL : '/assets/buy now/demo logo.webp'" alt="banner image">
+                            <img *ngIf="showApiBanner" class="customBanner" [src]="imgUrl + userData?.bannerImage"
+                                alt="banner image">
+                        </label>
+                        <input id="fileInput2" [disabled]="showCloseBanner" accept="image/png, image/jpeg" type='file'
+                            (change)="onSelectFile2($event)">
+                    </div>
+                    <div class="btn btn-dark my-3" *ngIf="showCloseBanner" (click)="removeCompanyBanner()">
+                        {{'COMPANYPANEL.REMOVEBANNER' | translate}}</div>
+                </div>
+                <div class="col-sm-6 text-center">
+                    <h3 class="">{{'COMPANYPANEL.UPLOADPROFILEIMG' | translate}}</h3>
+                    <div>
+                        <label class="hoverable" for="fileInput">
+                            <img *ngIf="!showApiProfileImage"
+                                [ngClass]="{'uploadImg':!showCloseProfileImage,'customBanner':showCloseProfileImage}"
+                                [src]="profileImageUrl ? profileImageUrl : 'assets/buy now/demo logo.webp'"
+                                alt="banner image">
+                            <img *ngIf="showApiProfileImage" class="customBanner"
+                                [src]="imgUrl + userData?.profileImage" alt="banner image">
+                        </label>
+                        <input id="fileInput" [disabled]="showCloseProfileImage" accept="image/png, image/jpeg"
+                            type='file' (change)="onSelectFile($event)">
+                    </div>
+                    <div class="btn btn-dark my-3" *ngIf="showCloseProfileImage" (click)="removeProfileImage()">
+                        {{'COMPANYPANEL.REMOVEPROFILEIMG' | translate}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-title uploadtext text-center">{{'BUYNOW.UPLOADUSERFILE' | translate}}</div>
+            <div class="modal-body mx-3">
+                <div class="container px-5">
+                    <div class="cardx text-center p-3">
+                        <label class="hoverable" for="fileInput1">
+                            <img class="uploadImg" src="../../../assets/buy now/upload.webp" alt="upload image">
+                        </label>
+                        <input id="fileInput1" (change)="addFile($event)"
+                            accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                            type='file'>
+                        <h3 *ngIf="!excelName.length">{{'BUYNOW.BROWSEFILE' | translate}}</h3>
+                        <h3 *ngIf="excelName.length">{{excelName}}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer mx-3">
+                <button type="button" class="uploadFile px-5 py-3 text-white" (click)="checkUpload()"
+                    [disabled]="dissableUploadButton == true" data-bs-dismiss="modal"
+                    aria-label="Close">{{'BUYNOW.UPLOADFILE' | translate}}</button>
+            </div>
+            <div class="mb-3 text-center mx-3"> <span class=""><img src="assets/download.webp" width="16px"
+                        alt=""></span> {{'BUYNOW.DOWNLOADDUMMY' | translate}} <span style="color:#2C71F6"
+                    class="text-decoration-underline point" (click)="downloadDummyFile()">{{'BUYNOW.DOWNLOAD' |
+                    translate}}</span></div>
+        </div>
+    </div>
+</div>
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

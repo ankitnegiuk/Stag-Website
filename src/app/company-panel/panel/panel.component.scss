@@ -1,0 +1,394 @@
+.btn-dark {
+    width: 131px;
+}
+
+.companyName {
+    color    : #B6996C;
+    font-size: 25px;
+}
+
+.headName {
+    color    : #B6996C;
+    font-size: 35px;
+}
+
+.shadow {
+    position           : relative;
+    text-transform     : uppercase;
+    text-shadow        : 10px 7px 5px #8d8d8d;
+    color              : #B6996C;
+    letter-spacing     : -0.05em;
+    font-family        : "Anton", Arial, sans-serif;
+    -webkit-user-select: none;
+    user-select        : none;
+    text-transform     : uppercase;
+    font-size          : 35px;
+}
+
+.grey {
+    color: #868F96;
+}
+
+.greyBg {
+    background-color: #F5F5F5;
+}
+
+.section3 {
+    height: 100vh;
+}
+
+.ngx-pagination {
+    float: right !important;
+}
+
+.btn-primary {
+    background-color: #E6EEFE !important;
+    color           : #2C71F6 !important;
+    text-align      : left;
+    border          : 0;
+    width           : 200px;
+    line-height     : 22px;
+}
+
+.btn-primary1 {
+    text-align : left;
+    border     : 0;
+    width      : 200px;
+    color      : #556987 !important;
+    line-height: 22px;
+}
+
+.socialMedia {
+    font-size : 12px;
+    text-align: center;
+    height    : 64px;
+}
+
+.card {
+    border       : 0;
+    box-shadow   : 0px 4px 24px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    min-height   : 480px;
+    max-height   : 100%;
+}
+
+.myCardsIcon {
+    margin-left: -1px;
+    width      : 27px;
+}
+
+.assignCardsIcon {
+    margin-left: 0px;
+    width      : 25px;
+}
+
+.companyLogoSize {
+    // width: 125px;
+    height: 50px;
+}
+
+.settingIcon {
+    margin-right: 14px !important;
+    width       : 20px;
+}
+
+.noData {
+    border       : 0;
+    box-shadow   : 0px 4px 24px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+}
+
+.totalBox {
+    border       : 0;
+    box-shadow   : 0px 4px 24px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    height       : 480px;
+    max-height   : 100%;
+}
+
+.card1 {
+    box-shadow   : 0px 4px 8px rgba(0, 0, 0, 0.25);
+    border-radius: 7px;
+}
+
+.fix {
+    height: 166px;
+}
+
+.filters {
+    background-color: #F8F8FF;
+    width           : 218px;
+    padding         : 8px 0px;
+    float           : right;
+}
+
+.btn-light {
+    background-color: #F8F8FF;
+    color           : #9291A5;
+    border          : 0;
+    border-radius   : 0;
+}
+
+.btn-light2 {
+    background-color: #2D5BE4;
+    border-radius   : 10px;
+    color           : white;
+    border          : 0;
+}
+
+.myCard {
+    margin-left: -785px;
+    font-size  : 30px;
+}
+
+.imga {
+    height : 36px;
+    padding: 0px 10px;
+}
+
+// --------------
+.bg {
+    background-image   : url('./../../../assets/company panel/card profile bg.webp');
+    background-position: center !important;
+    background-repeat  : no-repeat !important;
+    background-size    : cover !important;
+    height             : 155px !important;
+}
+
+.info {
+    min-height: 76px;
+}
+
+.mainBox {
+    display   : flex;
+    overflow-x: auto;
+}
+
+
+/* width */
+
+::-webkit-scrollbar {
+    height: 5px !important;
+}
+
+
+/* Handle */
+
+::-webkit-scrollbar-thumb {
+    background: #454645;
+}
+
+// .socailLinkBox {
+//    width: 103px;
+// }
+.datePicker {
+    position     : relative;
+    margin-top   : 8px;
+    height       : 32px;
+    font-size    : 15px;
+    border-radius: 8px;
+    text-align   : center;
+    z-index      : 1;
+}
+
+.closeIcon {
+    font-size   : 13px;
+    float       : right;
+    cursor      : pointer;
+    position    : relative;
+    margin-top  : -22px;
+    margin-right: 7px;
+    z-index     : 1000 !important;
+}
+
+.socialCards {
+    width     : 87px;
+    text-align: center;
+    height    : auto;
+    padding   : 9px !important;
+}
+
+.centerLogo {
+    width       : 150px;
+    position    : relative;
+    top         : 81px;
+    display     : block;
+    margin-left : auto;
+    margin-right: auto;
+}
+
+.profileImg {
+    margin-left  : auto;
+    margin-right : auto;
+    display      : block;
+    position     : relative;
+    width        : 105px;
+    height       : 105px;
+    object-fit   : cover;
+    border-radius: 50%;
+    margin-top   : -48px;
+}
+
+.loginProfile {
+    margin-left  : auto;
+    margin-right : auto;
+    display      : block;
+    position     : relative;
+    width        : 46px;
+    height       : 46px;
+    object-fit   : cover;
+    border-radius: 50%;
+    border       : 1px solid black;
+}
+
+.profileName {
+    font-weight: 600;
+    font-size  : 20px;
+    line-height: 31px;
+}
+
+.profileText {
+    font-weight: 500;
+    font-size  : 15px;
+    line-height: 22px;
+}
+
+.btn-secondary {
+    background   : #B6996C !important;
+    color        : white;
+    border       : 0px !important;
+    border-radius: 8px !important;
+    width        : 200px;
+    height       : 47px;
+    font-weight  : 400 !important;
+    font-size    : 19px !important;
+    line-height  : 22px !important;
+}
+
+.card {
+    background   : #F9FAFC !important;
+    border       : 1px solid #DDE2E5 !important;
+    border-radius: 10px !important;
+}
+
+.card-text {
+    font-weight: 400;
+    font-size  : 12px;
+    line-height: 18px;
+}
+
+.toggleBtn {
+    background-color: #E6EEFE !important;
+    color           : black !important;
+    width           : 0px !important;
+    border          : 0;
+    margin-top      : 0px !important;
+    line-height     : 7px;
+    padding-bottom  : 11px;
+    padding-top     : 0px !important;
+    padding-left    : 8px !important;
+    border-radius   : 0px;
+}
+
+.btnPosition {
+    float       : right;
+    margin-top  : 10px;
+    margin-right: 10px;
+}
+
+.form-control {
+    background-color: #F8F9FB !important;
+}
+
+.doneBtn {
+    width: 100%;
+}
+
+.emailText {
+    color: #2C71F6;
+}
+
+body {
+    background-color: #fbfbfb;
+}
+
+.modal-content {
+    margin-top: 100px !important;
+}
+
+.topimg {
+    width: 100px !important;
+}
+
+// ------------------------- navbar
+@media (min-width: 991.98px) {
+    main {
+        padding-left: 240px;
+    }
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    position: fixed;
+    top     : 0;
+    bottom  : 0;
+    left    : 0;
+    padding : 58px 0 0;
+    width   : 240px;
+    z-index : 600;
+}
+
+.contactImg {
+    width: 230px;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 390px) {
+    .contactImg {
+        width: 230px;
+    }
+}
+
+.sidebar .active {
+    border-radius: 5px;
+    box-shadow   : 0 2px 5px 0 rgb(0 0 0 / 16%), 0 2px 10px 0 rgb(0 0 0 / 12%);
+}
+
+.sidebar-sticky {
+    position   : relative;
+    top        : 0;
+    height     : calc(100vh - 48px);
+    padding-top: 0.5rem;
+    overflow-x : hidden;
+    overflow-y : auto;
+    /* Scrollable contents if viewport is shorter than content. */
+}
+
+@media screen and (max-width:576px) {
+    .topMargin {
+        margin-top   : 20px;
+        margin-bottom: 15px;
+    }
+
+    .topMargin1 {
+        margin-bottom: 15px;
+    }
+}
+
+@media screen and (max-width:296px) {
+    .topMargin {
+        margin-top   : 105px;
+        margin-bottom: 15px;
+    }
+
+    .topMargin1 {
+        margin-bottom: 15px;
+    }
+}

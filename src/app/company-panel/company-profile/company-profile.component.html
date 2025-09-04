@@ -1,0 +1,59 @@
+<div class="container-fluid mt-3" style="min-height: 100vh;">
+    <div class="card">
+        <div class="row px-4 pt-4 pb-2">
+            <div class="col-sm-8">
+                <div class="head mt-2">Company Profile</div>
+            </div>
+            <div class="col-sm-4">
+                <button style="float: right;" class="btn btn-dark" (click)="submit()">{{'COMPANYPANEL.DONE' |
+                    translate}}</button>
+            </div>
+        </div>
+        <hr>
+        <div class="px-4 pb-4">
+            <div class="row">
+                <div class="col-sm-4 mb-3">
+                    <h3 class="form-label">{{'COMPANYPANEL.COMPANYNAME' | translate}}</h3>
+                    <input type="text" [(ngModel)]="companyName" class="form-control"
+                        placeholder="{{'COMPANYPANEL.ENTERCOMPANYNAME' | translate}}">
+                </div>
+                <div class="col-sm-4 text-center mb-3">
+                    <h3 class="">{{'COMPANYPANEL.UPLOADBANNER' | translate}}</h3>
+                    <div>
+                        <label class="hoverable" for="fileInput2">
+                            <img *ngIf="!showApiBanner"
+                                [ngClass]="{'uploadImg':!showCloseBanner,'customBanner':showCloseBanner}"
+                                [src]="bannerURL ? bannerURL : 'assets/buy now/demo logo.webp'" alt="banner image">
+                            <img *ngIf="showApiBanner" class="customBanner" [src]="imgUrl + companyData?.bannerImage"
+                                alt="banner image">
+                        </label>
+                        <input id="fileInput2" [disabled]="showCloseBanner" accept="image/png, image/jpeg" type='file'
+                            (change)="onSelectFile2($event)">
+                    </div>
+                    <div class="btn btn-dark my-3" *ngIf="showCloseBanner" (click)="removeCompanyBanner()">
+                        {{'COMPANYPANEL.REMOVEBANNER' | translate}}</div>
+                </div>
+                <div class="col-sm-4 text-center">
+                    <h3 class="">{{'BUYNOW.UPLOADLOGO' | translate}}</h3>
+                    <div>
+                        <label class="hoverable" for="fileInput">
+                            <img *ngIf="!showApiLogo"
+                                [ngClass]="{'uploadImg':!showCloseLogo,'customBanner':showCloseLogo}"
+                                [src]="logoURL ? logoURL : 'assets/buy now/demo logo.webp'" alt="banner image">
+                            <img *ngIf="showApiLogo" class="customBanner" [src]="imgUrl + companyData?.logo"
+                                alt="banner image">
+                        </label>
+                        <input id="fileInput" [disabled]="showCloseLogo" accept="image/png, image/jpeg" type='file'
+                            (change)="onSelectFile($event)">
+                    </div>
+                    <div class="btn btn-dark my-3" *ngIf="showCloseLogo" (click)="removeCompanyLogo()">
+                        {{'COMPANYPANEL.REMOVELOGO' | translate}}</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

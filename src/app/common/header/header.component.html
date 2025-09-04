@@ -1,0 +1,108 @@
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container-fluid mx-5">
+        <a class="navbar-brand" href="#"><img class="logo" width="160px" src="assets/logo.webp"
+                alt="stag logo image"></a>
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mt-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link text-white ms-2 point" [ngClass]="{'active':url=='/'}" routerLink="/"
+                        [translate]="'HEADER.HOME'"></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ms-2 point" [ngClass]="{'active':url == '/aboutUs' || url=='/onas'}"
+                        (click)="redirectTo('/aboutUs')" [translate]="'HEADER.ABOUTUS'"></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ms-2 point"
+                        [ngClass]="{'active':url == '/contact-us' || url=='/Kontakt'}"
+                        (click)="redirectTo('/contact-us')" [translate]="'HEADER.CONTACTUS'"></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ms-2 point"
+                        [ngClass]="{'active':url == '/compatibility-list' || url == '/kombatybilnsc'}"
+                        (click)="redirectTo('/compatibility-list')" [translate]="'HEADER.COMPATIBILITYLIST'"></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ms-2 point" [ngClass]="{'active':url == '/blog' || url == '/blog'}"
+                        (click)="redirectTo('/blog')" [translate]="'HEADER.BLOG'"></a>
+                </li>
+                <li *ngIf="!loggedIn" class="nav-item">
+                    <a class="nav-link text-white ms-2 point" [ngClass]="{'active':url=='/login'}" routerLink="/login"
+                        [translate]="'HEADER.LOGIN'"></a>
+                </li>
+                <li *ngIf="loggedIn" class="nav-item point">
+                    <a class="nav-link text-white ms-2 point" [translate]="'HEADER.LOGOUT'" data-bs-toggle="modal"
+                        data-bs-target="#logout"></a>
+                </li>
+                <div *ngIf="loggedIn == true && (userData?.upgradeAsCompOwner == '2' || userData?.role == '2')">
+                    <button class="btn btn-dark mb-2" [ngClass]="{'active':url=='/companyPanel/dashboard'}"
+                        routerLink="/companyPanel/dashboard" [translate]="'HEADER.FORCOMPANIES'"></button>
+                </div>
+
+                <div class="ms-2 mb-2">
+                    <button class="btn btn-light" mat-button [matMenuTriggerFor]="menu1">{{'HEADER.SHOPNOW' |
+                        translate}} <i class="fa-solid fa-caret-down downArrow"></i></button>
+                    <mat-menu #menu1="matMenu">
+                        <button class="point" mat-menu-item (click)="redirect(1)">{{'HEADER.INDIVIDUAL' |
+                            translate}}</button>
+                        <button class="point" mat-menu-item (click)="redirect(2)">{{'HEADER.COMPANIES' |
+                            translate}}</button>
+                    </mat-menu>
+                </div>
+
+                <div class="ms-2">
+                    <button class="btn btn-secondary" mat-button [matMenuTriggerFor]="menu2">
+                        <img loading="lazy" src="{{selectedLanguage.img}}" alt="country flag">
+                        {{selectedLanguage.langName}}
+                        <i class="fa-solid fa-caret-down downArrow"></i>
+                    </button>
+                    <mat-menu #menu2="matMenu">
+                        <button mat-menu-item (click)="onLanguageChange('en')"><img src="/assets/uk-flag.webp"
+                                alt="uk flag">
+                            English</button>
+                        <button mat-menu-item (click)="onLanguageChange('pl')"><img src="/assets/poland-flag.webp"
+                                alt="poland flag">
+                            Polish</button>
+                    </mat-menu>
+                </div>
+
+                <div class="ms-2 mb-2">
+                    <button class="btn btn-light" mat-button [matMenuTriggerFor]="menu3">{{currency}} <i
+                            class="fa-solid fa-caret-down downArrow"></i></button>
+                    <mat-menu #menu3="matMenu">
+                        <button class="point text-center" mat-menu-item (click)="setCurrency('PLN')">PLN</button>
+                        <button class="point text-center" mat-menu-item (click)="setCurrency('USD')">USD</button>
+                        <button class="point text-center" mat-menu-item (click)="setCurrency('EUR')">EUR</button>
+                    </mat-menu>
+                </div>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Modal -->
+<div class="modal fade" id="logout" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h1 class="text-center" [translate]="'HEADER.SURE?'"></h1>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-dark large" data-bs-dismiss="modal"
+                    [translate]="'HEADER.NO'"></button>
+                <button type="button" class="btn btn-dark large" (click)="logout();" data-bs-dismiss="modal"
+                    [translate]="'HEADER.YES'"></button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,133 @@
+.noData {
+    border       : 0;
+    box-shadow   : 0px 4px 24px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+}
+
+.card {
+    border       : 0;
+    box-shadow   : 0px 4px 24px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    min-height   : 480px;
+    max-height   : 100%;
+    background   : #F9FAFC !important;
+    border       : 1px solid #DDE2E5 !important;
+    border-radius: 10px !important;
+}
+
+.card-text {
+    font-weight: 400;
+    font-size  : 12px;
+    line-height: 18px;
+}
+
+.bg {
+    background-position: center !important;
+    background-repeat  : no-repeat !important;
+    background-size    : cover !important;
+    height             : 155px !important;
+}
+
+.bg2 {
+    background-position: center !important;
+    background-repeat  : no-repeat !important;
+    background-size    : cover !important;
+    height             : 155px !important;
+}
+
+.btnPosition {
+    float       : right;
+    margin-top  : 10px;
+    margin-right: 10px;
+}
+
+.toggleBtn {
+    background-color: #E6EEFE !important;
+    color           : black !important;
+    width           : 0px !important;
+    border          : 0;
+    margin-top      : 0px !important;
+    line-height     : 7px;
+    padding-bottom  : 11px;
+    padding-top     : 0px !important;
+    padding-left    : 8px !important;
+    border-radius   : 0px;
+}
+
+.profileImg {
+    margin-left     : auto;
+    margin-right    : auto;
+    display         : block;
+    position        : relative;
+    width           : 105px;
+    height          : 105px;
+    object-fit      : contain;
+    border-radius   : 50%;
+    margin-top      : -48px;
+    background-color: white;
+    border          : 1px solid black;
+}
+
+.profileImg1 {
+    margin-left     : auto;
+    margin-right    : auto;
+    display         : block;
+    position        : relative;
+    width           : 105px;
+    height          : 105px;
+    object-fit      : cover;
+    border-radius   : 50%;
+    margin-top      : -48px;
+    background-color: white;
+    border          : 1px solid black;
+}
+.profileName {
+    font-weight: 600;
+    font-size  : 20px;
+    line-height: 31px;
+}
+
+.profileText {
+    font-weight: 500;
+    font-size  : 15px;
+    line-height: 22px;
+}
+
+.readMoreBtn {
+    color      : black;
+    cursor     : pointer;
+    float      : right;
+    font-weight: 500;
+}
+
+.grey {
+    color: #868F96;
+}
+
+.info {
+    min-height: 124px;
+}
+
+.mainBox {
+    display   : flex;
+    overflow-x: auto;
+}
+
+.socialMedia {
+    font-size : 12px;
+    text-align: center;
+    height    : 64px;
+}
+
+.ngx-pagination {
+    float: right !important;
+}
+
+
+.background {
+    width          : 100%;
+    background     : no-repeat;
+    background-size: cover;
+    color          : white;
+    text-align     : center;
+}

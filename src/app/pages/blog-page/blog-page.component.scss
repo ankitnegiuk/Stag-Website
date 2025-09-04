@@ -1,0 +1,51 @@
+.main {
+    background-size: cover!important;
+    background-repeat: no-repeat!important;
+    height: 100%;
+    background-position: center!important;
+    object-fit: fill!important;
+}
+
+.bg {
+    background-image: url('/assets/blog/bg default.webp');
+}
+
+.heading {
+    font-weight: 500;
+    font-size: 45px;
+    line-height: 62px;
+}
+
+.header-left {
+    margin-left: 70px;
+    margin-top: 135px;
+}
+
+@media only screen and (max-width: 600px) {
+    .header-left {
+        margin-left: 0px;
+        text-align: center;
+        margin-top: 135px;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .header-left {
+        margin-left: 0px;
+        margin-top: 135px;
+    }
+}
+
+@media only screen and (max-width: 820px) {
+    .header-left {
+        margin-left: 0px;
+        margin-top: 135px;
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+    .header-left {
+        margin-left: 20px;
+        margin-top: 135px;
+    }
+}

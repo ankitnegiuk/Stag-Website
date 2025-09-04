@@ -1,0 +1,641 @@
+.cardBox {
+    box-shadow   : rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    border-radius: 15px;
+}
+
+.vertical_dotted_line {
+    border-left: 2px dashed #D9D9D9;
+    height     : 100%;
+}
+
+.logopos {
+    position: absolute;
+    right   : 14px;
+    bottom  : 14px;
+}
+
+.logopos2 {
+    position: absolute;
+    bottom  : 14px;
+    left    : 14px;
+}
+
+.cards {
+    margin-top: 150px;
+}
+
+.cards2 {
+    margin-top: 150px;
+}
+
+.btn-light {
+    border-radius   : 50% !important;
+    font-size       : 17px !important;
+    width           : 40px !important;
+    background-color: #DADCDE !important;
+}
+
+.creditCard {
+    border          : 1px solid black;
+    margin-left     : auto;
+    margin-right    : auto;
+    position        : relative;
+    border-radius   : 10px;
+    width           : 310px;
+    height          : 189px;
+    padding         : 14px;
+    background-color: #000000;
+}
+
+.customCard {
+    margin-left  : auto;
+    margin-right : auto;
+    position     : relative;
+    border-radius: 10px;
+    width        : 312px;
+    height       : 192px;
+}
+
+.yourLogo2 {
+    position : absolute;
+    top      : 50%;
+    left     : 50%;
+    transform: translate(-50%, -50%);
+}
+
+.yourLogo3 {
+    position : absolute;
+    top      : 50%;
+    left     : 50%;
+    transform: translate(-50%, -50%);
+}
+
+.yourLogo4 {
+    position : absolute;
+    top      : 84%;
+    left     : 77%;
+    transform: translate(-50%, -50%);
+}
+
+.ylp1 {
+    position : absolute;
+    left     : 16%;
+    top      : 87%;
+    transform: translate(-50%, -50%);
+}
+
+.ylp7 {
+    position : absolute;
+    left     : 16%;
+    top      : 87%;
+    transform: translate(-50%, -50%);
+}
+
+.wifi {
+    position: absolute;
+    top     : 9px;
+    left    : 82%;
+}
+
+.stagCardLogo {
+    position : absolute;
+    top      : 16px;
+    left     : 16px;
+    font-size: 16px;
+}
+
+.stagQRImg {
+    width     : 88px;
+    margin-top: 54px;
+}
+
+.yourName {
+    position : absolute;
+    top      : 154px;
+    left     : 16px;
+    font-size: 16px;
+}
+
+.yourNameSize1 {
+    font-size: 16px;
+}
+
+.yourNameSize2 {
+    font-size: 14px;
+}
+
+.logoSize1 {
+    font-size: 14px;
+}
+
+.logoSize2 {
+    font-size: 12px;
+}
+
+.logoSize3 {
+    width    : 50px !important;
+    max-width: 100%;
+}
+
+.logoSize4 {
+    height: 40px !important;
+}
+
+.cover {
+    max-width: 100%;
+    height   : auto;
+}
+
+.qr4 {
+    position: absolute;
+    top     : 12%;
+    left    : 7%;
+}
+
+.hr1 {
+    width      : 334px;
+    margin-left: 115px;
+}
+
+.hr2 {
+    width      : 143px;
+    margin-left: 115px;
+    border     : 2px solid;
+    margin-top : -16px;
+}
+
+.hr3 {
+    width      : 124px;
+    margin-left: 325px;
+    border     : 2px solid;
+    margin-top : -16px;
+}
+
+.borderBtm {
+    border-bottom: 1px solid;
+}
+
+.dot {
+    height       : 25px;
+    width        : 25px;
+    border-radius: 50%;
+    display      : inline-block;
+    cursor       : pointer;
+}
+
+.dot1 {
+    background: #2B2B2B;
+    border    : 1px solid black;
+}
+
+.dot2 {
+    background: #000000;
+    border    : 1px solid black;
+}
+
+.dot3 {
+    background: #FFFFFF;
+    border    : 1px solid black;
+}
+
+.dot4 {
+    background: #FF0000;
+}
+
+.dot5 {
+    background: #D52263;
+}
+
+.customForm {
+    width        : 87%;
+    padding      : 12px 20px;
+    margin       : 8px 0;
+    box-sizing   : border-box;
+    border       : none;
+    border-bottom: 2px solid black;
+    background   : transparent;
+    color        : black;
+}
+
+.customForm2 {
+    width        : 50%;
+    padding      : 12px 20px;
+    margin       : 8px 0;
+    box-sizing   : border-box;
+    border       : none;
+    border-bottom: 2px solid black;
+    background   : transparent;
+    color        : black;
+}
+
+.uploadImg {
+    width   : 130px;
+    height  : 120px;
+    cursor  : pointer;
+    position: relative;
+}
+
+.deleteBtn {
+    width: 100px;
+}
+
+.deleteBtn2 {
+    width: 168px;
+}
+
+.btn-secondary {
+    background   : #DDE2E5;
+    border       : 1px dashed #868F96;
+    border-radius: 5px;
+    color        : black;
+}
+
+// type file
+.file-input__input {
+    width   : 0.1px;
+    height  : 0.1px;
+    opacity : 0;
+    overflow: hidden;
+    position: absolute;
+    z-index : -1;
+}
+
+.file-input__label {
+    width           : 100px;
+    cursor          : pointer;
+    display         : inline-flex;
+    align-items     : center;
+    border          : 1px dashed #868F96;
+    border-radius   : 5px;
+    font-size       : 14px;
+    font-weight     : 600;
+    color           : #fff;
+    font-size       : 14px;
+    padding         : 10px 12px;
+    background-color: #DDE2E5;
+    box-shadow      : 0px 0px 2px rgba(0, 0, 0, 0.25);
+}
+
+.file-input__label svg {
+    height      : 16px;
+    margin-right: 4px;
+}
+
+.form-check-input:checked {
+    border-color    : #B6996C !important;
+    background-color: #B6996C !important;
+}
+
+.addBtn {
+    // width: 544px;
+    width: 100%;
+}
+
+.customLogo {
+    height: auto;
+    width : 100px;
+}
+
+.hoverable .hover-text {
+    position : absolute;
+    display  : none;
+    top      : 50%;
+    left     : 50%;
+    transform: translate(-50%, -50%);
+    z-index  : 2;
+}
+
+#fileInput {
+    display : none;
+    position: relative;
+}
+
+#fileInput1 {
+    display : none;
+    position: relative;
+}
+
+#fileInput2 {
+    display : none;
+    position: relative;
+}
+
+#fileInput3 {
+    display : none;
+    position: relative;
+}
+
+.circle {
+    cursor          : pointer;
+    width           : 23px;
+    border-radius   : 50%;
+    background-color: white;
+    border          : 1px solid black;
+    text-align      : center;
+    position        : absolute;
+    margin-left     : 103px;
+    margin-top      : 22px;
+}
+
+.close {
+    margin-top: 4px;
+}
+
+.quantityBox {
+    width     : 45px;
+    border    : 0px;
+    text-align: center;
+}
+
+.uploadFile {
+    background   : #B6996C;
+    border-radius: 10px;
+    width        : 100%;
+    border       : 0px;
+}
+
+.cardx {
+    border       : 2px dashed #868F96;
+    border-radius: 19px;
+}
+
+.uploadtext {
+    font-weight: 400;
+    font-size  : 30px;
+    line-height: 50px;
+}
+
+.custom-range::-webkit-slider-thumb {
+    background: #B6996C !important;
+}
+
+.custom-range::-moz-range-thumb {
+    background: #B6996C !important;
+}
+
+.custom-range::-ms-thumb {
+    background: #B6996C !important;
+}
+
+// dynamic positions
+.top {
+    height: 53px;
+}
+
+.leftPosition {
+    float: left;
+}
+
+.centerPosition {
+    text-align: center;
+}
+
+.center {
+    position : absolute;
+    top      : 50%;
+    left     : 50%;
+    transform: translate(-50%, -50%);
+}
+
+.rightPosition {
+    float: right;
+}
+
+.linehgt {
+    line-height: 46px;
+}
+
+.lh {
+    line-height: 83px;
+}
+
+.lh2 {
+    line-height: 72px;
+}
+
+.vabtm {
+    vertical-align: bottom;
+}
+
+.nfc1 {
+    margin-top : -13%;
+    margin-left: -17%;
+}
+
+.nfc2 {
+    margin-top : -20%;
+    margin-left: 28%;
+}
+
+.nfc3 {
+    margin-top : 80%;
+    margin-left: -21%;
+}
+
+.nfc4 {
+    margin-top : 76%;
+    margin-left: 31%;
+}
+
+.animation {
+    width : 520px;
+    height: 420px;
+}
+
+.greyDot {
+    height          : 13px;
+    width           : 13px;
+    background-color: #868F96;
+    border-radius   : 50%;
+    display         : inline-block;
+}
+
+.greyText {
+    color: #868F96;
+}
+
+@media only screen and (max-width: 343px) {
+    .creditCard {
+        width : 226px !important;
+        height: 190px;
+    }
+
+    .customCard {
+        width : 226px !important;
+        height: 190px;
+    }
+}
+
+@media only screen and (max-width: 576px) {
+    .animation {
+        width: 337px !important;
+    }
+}
+
+@media only screen and (max-width: 886px) and (min-width: 576px) {
+    .animation {
+        width     : 231px !important;
+        height    : 420px !important;
+        margin-top: 76px;
+    }
+}
+
+@media only screen and (max-width: 1250px) and (min-width: 887px) {
+    .animation {
+        width     : 369px !important;
+        height    : 420px !important;
+        margin-top: 76px;
+    }
+}
+
+@media only screen and (max-width: 1183px) {
+    .creditCard {
+        width : 258px;
+        height: 190px;
+    }
+
+    .customCard {
+        width : 258px;
+        height: 190px;
+    }
+}
+
+@media only screen and (max-width: 1183px) and (min-width: 1250px) {
+    .animation {
+        width     : 369px !important;
+        height    : 420px !important;
+        margin-top: 76px;
+    }
+}
+
+@media only screen and (max-width: 991px) {
+    .cards {
+        margin-top: 44px;
+    }
+
+    .cards2 {
+        margin-top: 44px;
+    }
+
+    .creditCard {
+        width : 303px;
+        height: 190px;
+    }
+
+    .customCard {
+        width : 303px;
+        height: 190px;
+    }
+}
+
+@media only screen and (max-width: 1199px) {
+    .slider-box3 {
+        width: 298px;
+    }
+}
+
+.buyNowText {
+    font-size: 17px;
+}
+
+@media only screen and (max-width: 1199px) and (min-width: 1184px) {
+    .creditCard {
+        width : 258px;
+        height: 190px;
+    }
+
+    .customCard {
+        width : 258px;
+        height: 190px;
+    }
+}
+
+@media only screen and (max-width: 1199px) and (min-width: 1148px) {
+    .container {
+        max-width: 1130px !important;
+    }
+
+    .creditCard {
+        width : 300px;
+        height: 190px;
+    }
+
+    .customCard {
+        width : 300px;
+        height: 190px;
+    }
+}
+
+@media only screen and (max-width: 1148px) and (min-width: 992px) {
+    .container {
+        max-width: 1026px !important;
+    }
+
+    .creditCard {
+        width : 290px;
+        height: 190px;
+    }
+
+    .customCard {
+        width : 290px;
+        height: 190px;
+    }
+}
+
+@media only screen and (min-width: 351px) and (max-width: 576px) {
+    .customForm2 {
+        width: 100%;
+    }
+}
+
+@media only screen and (min-width: 00px) and (max-width: 350px) {
+    .customForm2 {
+        width: 100%;
+    }
+}
+
+@media only screen and (min-width: 00px) and (max-width: 576px) {
+    .EditingClass {
+        display: flex;
+    }
+
+    .Subclass {
+        margin-top: 0px !important;
+    }
+
+    .Subclass1 {
+        margin-bottom: 1rem !important;
+    }
+
+    .form-control {
+        width: 38%;
+    }
+
+    .animation[_ngcontent-jxs-c87] {
+        width: 378px !important;
+    }
+}
+
+@media only screen and (min-width: 992px) {
+    .ShowLogoDirection {
+        display: none;
+    }
+}
+
+@media only screen and (min-width: 00px) and (max-width: 991px) {
+    .ShowLogoDirection {
+        display: block;
+    }
+}
+
+@media only screen and (min-width: 992px) {
+    .ShowLogoDirection1 {
+        display: block;
+    }
+}
+
+@media only screen and (min-width: 00px) and (max-width: 991px) {
+    .ShowLogoDirection1 {
+        display: none;
+    }
+}

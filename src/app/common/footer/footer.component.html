@@ -1,0 +1,38 @@
+<div class="footer">
+    <div class="container">
+        <div class="row text-center">
+            <div class="my-5 center col-md-3 col-lg-3 text-start">
+                <span style="font-size: 17px; font-weight: 400;">{{'FOOTER.QUICKLINKS' | translate}}</span>
+                <br><br>
+                <span class=" point" routerLink="/contact-us">{{'FOOTER.FAQ' | translate}}</span>
+                <br><br>
+                <span class="my-3 point" routerLink="/contact-us">{{'FOOTER.CONTACTUS' | translate}}</span>
+                <br><br>
+                <span class="my-3 point" routerLink="/termsAndCondition/{{lang}}/web">
+                    {{'FOOTER.TERMSANDCONDITIONS' | translate}}
+                </span>
+                <br><br>
+                <span class="my-3 point" routerLink="/privacyPolicy">{{'FOOTER.PRIVACYPOLICY' | translate}}</span>
+            </div>
+            <div class="my-5 center col-md-6 col-lg-6">
+                <img loading="lazy" class="mb-3" src="./../../../assets/stag footer.webp" width="200px"
+                    alt="footer image"> <br>
+                <img loading="lazy" class="mb-3" src="./../../../assets/apple store.webp" (click)="appStore()"
+                    width="170px" class="appStore" alt="apple store image">
+                <img loading="lazy" class="mb-3" src="./../../../assets/play store.webp" (click)="playStore()"
+                    width="170px" class="appStore" alt="play store image">
+            </div>
+            <div class="my-5 center col-md-3 col-lg-3 text-start">
+                <span style="font-size: 17px; font-weight: 400;">{{'FOOTER.SOCIALLINKS' | translate}}</span> <br><br>
+                <div class="">
+                    <span><i class="fa-brands fa-facebook space socialMedia"></i></span>
+                    <span><a class="text-white" href="https://www.instagram.com/stag_nfc/" target="_blank"><i
+                                class="fa-brands fa-instagram space socialMedia"></i></a></span>
+                    <span><a class="text-white" href="https://www.linkedin.com/company/stagnfc/" target="_blank"><i
+                                class="fa-brands fa-linkedin socialMedia"></i></a></span>
+                    <!-- <span><i class="fa-brands fa-twitter socialMedia"></i></span> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

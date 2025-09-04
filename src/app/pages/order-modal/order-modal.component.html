@@ -1,0 +1,21 @@
+<app-header></app-header>
+<div class="container my-5">
+    <div class="col-sm-5 mx-2 cardBox2  p-5 text-center mx-lg-auto mx-md-auto mx-sm-3">
+        <div class="mt-4">
+            <img [src]="statusUrl" class="order-success" alt="">
+        </div>
+        <h1 class="mt-4" *ngIf="status == true" [translate]="'SHIPPINGCARD.ORDERSUCCESS'"></h1>
+        <h1 class="mt-4" *ngIf="status == false" [translate]="'SHIPPINGCARD.ORDERFAILED'"></h1>
+        <h5 class="mt-4 fs-6" *ngIf="status == true" style="color:#868F96" [translate]="'SHIPPINGCARD.ORDERSUCCESS1'">
+        </h5>
+        <h5 class="mt-4 fs-6" *ngIf="status == false" style="color:#868F96" [translate]="'SHIPPINGCARD.ORDERFAILED1'">
+        </h5>
+        <div class="text-center">
+            <button class="btn btn-dark my-4" routerLink="/" [translate]="'SHIPPINGCARD.DONE'"></button>
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

@@ -1,0 +1,34 @@
+<div class="container cardBox" *ngIf="!showOtp">
+    <div class="heading mb-4 text-center">{{'COMPANYPANEL.RESENDOTP' | translate}}</div>
+    <form [formGroup]="otpForm">
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label"><b>{{'COMPANYPANEL.EMAIL' | translate}}</b></label>
+            <input type="email" class="form-control" formControlName="email">
+            <div *ngIf="f['email'].touched && f['email'].invalid" class="error">
+                <div *ngIf="f['email'].errors && f['email'].errors['required']">{{'COMPANYPANEL.EMAILREQ' | translate}}</div>
+                <div *ngIf="f['email'].errors && f['email'].errors['email']">{{'COMPANYPANEL.EMAILVALID' | translate}}</div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label"><b>{{'COMPANYPANEL.CARDTYPE' | translate}}</b></label>
+            <select class="form-select form-control" formControlName="cardType" aria-label="Default select example">
+                <option value="" selected>{{'COMPANYPANEL.SELECTCARDTYPE' | translate}}</option>
+                <option value="3">{{'COMPANYPANEL.IMPERSONALPRODUCT' | translate}}</option>
+                <option value="4">{{'COMPANYPANEL.PERSONALPRODUCT' | translate}}</option>
+              </select>
+            <div *ngIf="f['cardType'].touched && f['cardType'].invalid" class="error">
+                <div *ngIf="f['cardType'].errors && f['cardType'].errors['required']">{{'COMPANYPANEL.SELECTCARDTYPEREQ' | translate}}</div>
+            </div>
+        </div>
+        <div class="text-center">
+            <button type="button" class="btn btn-dark doneBtn mb-2" (click)="sendOtp()" [disabled]="otpForm.invalid">{{'COMPANYPANEL.DONE' | translate}}</button>
+        </div>
+    </form>
+</div>
+<div class="container cardBox" *ngIf="showOtp">
+    <h2 class="heading text-center">{{'COMPANYPANEL.OTPSENT' | translate}}</h2>
+    <h2 class="heading text-center">{{'COMPANYPANEL.YOUROTPIS' | translate}} {{otp}}</h2>
+    <div class="text-center">
+        <button type="button" class="btn btn-dark doneBtn mb-4" (click)="closeModal()">{{'COMPANYPANEL.DONE' | translate}}</button>
+    </div>
+</div>

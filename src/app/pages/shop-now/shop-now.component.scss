@@ -1,0 +1,196 @@
+.main {
+    background-image : url('./../../../assets/about us/about\ us\ bg.webp');
+    background-size  : cover;
+    background-repeat: no-repeat;
+    height           : 100%;
+    object-fit       : fill;
+}
+
+h1 {
+    font-weight: 500;
+    font-size  : 40px;
+    line-height: 50px;
+}
+
+hr {
+    margin: auto;
+    width : 100px;
+    border: 2px solid #383838;
+}
+
+.showmore {
+    float   : right;
+    position: relative;
+}
+
+.text-primary {
+    float   : right !important;
+    position: relative !important;
+    color   : black;
+}
+
+
+.description2 {
+    height            : 46px;
+    display           : -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow          : hidden;
+    text-overflow     : ellipsis;
+}
+
+.show {
+    display           : -webkit-box;
+    -webkit-box-orient: revert;
+    height            : auto;
+}
+
+// for read more shop now
+.text-primary {
+    float   : right !important;
+    position: relative !important;
+    color   : black !important;
+}
+
+.owl-carousel .owl-stage {
+    display    : flex;
+    align-items: center;
+}
+
+.slider-box1 {
+    padding   : 20px;
+    max-height: 100%;
+    height    : auto;
+}
+
+.slider-box3 {
+    padding   : 20px;
+    max-height: 100%;
+    height    : auto;
+}
+
+// even boxes
+.slider-box1:nth-child(2n) {
+    background: linear-gradient(204.98deg, #39AEA9 0%, #557B83 100%);
+}
+
+// odd boxes
+.slider-box1:nth-child(2n+1) {
+    background: linear-gradient(204.98deg, #F2DEBF 0%, #B39567 100%);
+}
+
+// even boxes
+.slider-box3:nth-child(2n) {
+    background: linear-gradient(204.98deg, #39AEA9 0%, #557B83 100%);
+}
+
+// odd boxes
+.slider-box3:nth-child(2n+1) {
+    background: linear-gradient(204.98deg, #F2DEBF 0%, #B39567 100%);
+}
+
+// dynamic positions
+.top {
+    height: 46px;
+}
+
+.leftPosition {
+    float: left;
+}
+
+.centerPosition {
+    text-align: center;
+}
+
+.rightPosition {
+    float: right;
+}
+
+.linehgt {
+    line-height: 46px;
+}
+
+.lh {
+    line-height: 83px;
+}
+
+.lh2 {
+    line-height: 72px;
+}
+
+.vabtm {
+    vertical-align: bottom;
+}
+
+.customCard {
+    width           : 100%;
+    max-width       : 100%;
+    margin-left     : auto;
+    margin-right    : auto;
+    width           : 296px !important;
+    background-color: black;
+    height          : 180px;
+    padding         : 20px;
+    position        : relative;
+    border-radius   : 10px;
+}
+
+.slider-box2 {
+    padding   : 20px;
+    background: linear-gradient(204.98deg, #F2DEBF 0%, #B39567 100%);
+}
+
+.btn-light {
+    width: 140px;
+}
+
+.Img {
+    max-width: 100%;
+    height   : auto;
+}
+
+.illustration {
+    font-size: 16px;
+}
+
+.HR {
+    width : 100%;
+    border: 1px;
+}
+
+.animation {
+    width    : 100%;
+    max-width: 100%;
+    height   : 264px;
+}
+
+.buyNowText {
+    font-size: 17px;
+}
+
+@media only screen and (max-width: 767px) {
+    .main {
+        background-image   : url('/assets/about us/about\ us\ bg\ sm.webp');
+        background-size    : cover;
+        background-repeat  : no-repeat;
+        height             : 40%;
+        background-position: center;
+        object-fit         : fill;
+    }
+}
+
+@media only screen and (max-width: 991px) {
+    .cardsPosition {
+        justify-content: space-between;
+    }
+
+    .container {
+        max-width: 885px !important;
+    }
+}
+
+@media only screen and (max-width: 1199px) and (min-width: 992px) {
+    .container {
+        max-width: 1122px !important;
+    }
+}

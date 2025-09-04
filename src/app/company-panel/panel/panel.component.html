@@ -1,0 +1,87 @@
+<!--Main Navigation-->
+<header>
+    <!-- Sidebar -->
+    <nav id="sidebarMenu" class="collapse d-lg-block sidebar collapse bg-white">
+        <div class="position-sticky">
+            <div class="list-group list-group-flush mx-3 mt-4">
+                <div class="py-2" aria-current="true">
+                    <div class="row mt-2">
+                        <div class="col-sm-3">
+                            <img *ngIf="!userData?.profileImage" src="assets/profile2.webp" class="loginProfile" alt="">
+                            <img *ngIf="userData?.profileImage" [src]="imgUrl+userData?.profileImage"
+                                class="loginProfile" alt="">
+                        </div>
+                        <div class="col-sm-9">
+                            <div class="mt-1"><b>{{userData?.firstName}} {{userData?.lastName}}</b></div>
+                            <div class="grey mb-3">{{userData?.jobPosition}}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="py-2">
+                    <a class="btn py-2 px-4" routerLink="/companyPanel/dashboard"
+                        [routerLinkActive]="['btn-primary']"><img src="assets/company panel/dashboard icon.webp"
+                            class="me-2" alt=""> &nbsp;{{'COMPANYPANEL.DASHBOARD' | translate}}</a>
+                </div>
+                <div class="py-2">
+                    <button (click)="openAssignCardModal()" class="btn py-2 px-4" style="color: #556987"><img
+                            style="cursor: pointer;" src="assets/company panel/add card.webp"
+                            class="assignCardsIcon mb-1" alt=""> &nbsp;{{'COMPANYPANEL.ASSIGNCARD' |
+                        translate}}</button>
+                </div>
+                <div class="py-2">
+                    <a class="btn py-2 px-4" routerLink="/companyPanel/myCards"
+                        [routerLinkActive]="['btn-primary']"><img src="assets/company panel/my card icon.webp"
+                            class="me-2" alt="">&nbsp;&nbsp;{{'COMPANYPANEL.MYCARDS' | translate}}</a>
+                </div>
+                <div class="py-2">
+                    <a class="btn  py-2 px-4" routerLink="/companyPanel/contactUs"
+                        [routerLinkActive]="['btn-primary']"><img src="assets/company panel/contact icon.webp"
+                            class="me-2" alt="">{{'COMPANYPANEL.CONTACTUS' | translate}}</a>
+                </div>
+                <div class="py-2">
+                    <a class="btn  py-2 px-4" routerLink="/companyPanel/companyProfile"
+                        [routerLinkActive]="['btn-primary']"><img src="assets/company panel/setting.webp"
+                            class="me-2 settingIcon" alt="">{{'COMPANYPANEL.COMPANYPROFILE' | translate}}</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Sidebar -->
+
+    <!-- Navbar -->
+    <nav id="main-navbar" class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <!-- Container wrapper -->
+        <div class="container-fluid">
+            <!-- Toggle button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu"
+                aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Brand -->
+            <a *ngIf="showTopLogo" class="navbar-brand"><img [src]="companyLogo" alt="" routerLink="/"
+                    class="point companyLogoSize"></a>
+            <a *ngIf="!showTopLogo" class="ms-2 headName text-decoration-none" routerLink="/">{{companyName}}</a>
+            <!-- Right links -->
+            <ul class="navbar-nav ms-auto d-flex flex-row">
+                <a class="btn btn-dark me-4" *ngIf="section == '2'" style="float: right;"
+                    (click)="redirectToAddUser()">{{'COMPANYPANEL.ADDUSER' | translate}}</a>
+                <a class="btn btn-dark me-4" style="float: right;" (click)="resendOTP()">{{'COMPANYPANEL.RESENDOTP' |
+                    translate}}</a>
+                <a class="btn btn-dark me-4" style="float: right;" routerLink="/companies/2">{{'COMPANYPANEL.PURCHASE' |
+                    translate}}</a>
+            </ul>
+        </div>
+        <!-- Container wrapper -->
+    </nav>
+    <!-- Navbar -->
+</header>
+<!--Main Navigation-->
+
+<!--Main layout-->
+<main style="margin-top: 58px;">
+    <div class="pt-4 pb-4 greyBg">
+        <router-outlet></router-outlet>
+    </div>
+</main>
+<!--Main layout-->

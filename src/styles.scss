@@ -1,0 +1,113 @@
+// @import "~bootstrap/dist/css/bootstrap.css";
+@import 'ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
+@import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
+@import "~ng-pick-datetime/assets/style/picker.min.css";
+@import "~ngx-spinner/animations/ball-circus.css";
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200;0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;0,6..12,800;0,6..12,900;0,6..12,1000;1,6..12,500&display=swap');
+
+body {
+    font-family: 'Lexend';
+    font-style : normal;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin     : 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.ngx-pagination .current {
+    background: #B5986B !important;
+}
+
+
+/* Chrome, Safari, Edge, Opera */
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin            : 0;
+}
+
+.error {
+    color: red;
+}
+
+.point {
+    cursor: pointer;
+}
+
+
+/* Firefox */
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+// remove modal border
+.modal-header {
+    border: 0 !important;
+}
+
+.modal-footer {
+    border: 0 !important;
+}
+
+// for read more shop now
+.text-primary {
+    float   : right !important;
+    position: relative !important;
+    color   : black !important;
+}
+
+// mat ui modal company panel
+.cdk-overlay-container {
+    position: fixed !important;
+    z-index : 2000 !important;
+}
+
+.pagination {
+    justify-content: end !important;
+}
+
+@media (min-width: 1400px) {
+
+    .container-xxl,
+    .container-xl,
+    .container-lg,
+    .container-md,
+    .container-sm,
+    .container {
+        max-width: 86%;
+    }
+}
+
+.custom-bottom-sheet {
+    min-width              : 100% !important;
+    max-width              : 100% !important;
+    width                  : 100% !important;
+    border-top-left-radius : 0px !important;
+    border-top-right-radius: 0px !important;
+}
+
+.swal2-confirm .swal2-styled {
+    border          : 0;
+    border-radius   : .25em;
+    background      : initial;
+    background-color: #B5986B !important;
+    color           : #fff;
+    font-size       : 1em;
+}
+
+.custom-title-class {
+    font-size: 1.875em !important;
+}
+
+.custom-cancel-button-class {
+    border: 2px solid black !important;
+    color : black !important;
+}

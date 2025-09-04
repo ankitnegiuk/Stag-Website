@@ -1,0 +1,35 @@
+.cardBox2 {
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    border-radius: 15px;
+    // max-width: 100%;
+    margin: auto;
+}
+
+.btn-dark {
+    width: 250px;
+    border-radius: 10px;
+    max-width: 100%;
+}
+
+.order-success {
+    animation: order-success 1s ease;
+}
+
+@keyframes order-success {
+    30% {
+        transform: scale(1.2);
+    }
+    40%,
+    60% {
+        transform: rotate(-20deg) scale(1.2);
+    }
+    50% {
+        transform: rotate(20deg) scale(1.2);
+    }
+    70% {
+        transform: rotate(0deg) scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}

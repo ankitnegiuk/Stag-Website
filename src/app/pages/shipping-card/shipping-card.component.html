@@ -1,0 +1,270 @@
+<app-header></app-header>
+<div class="container">
+    <div class="px-5 cardBox my-5">
+        <!-- section 0 -->
+        <div *ngIf="section == 0" class="row">
+            <div class="col-lg-7 col-md-7 my-5">
+                <h2 [translate]="'SHIPPINGCARD.SHIPPINGADDRESS'"></h2>
+                <div class="greyText">
+                    <form [formGroup]="shippingForm">
+                        <div>
+                            <!-- <input class="customForm" type="text" (blur)="saveFormCookies('country',$event)" formControlName="country" placeholder="{{'SHIPPINGCARD.COUNTRY' | translate}}"> -->
+                            <select class="form-select px-4 py-2 " (change)="getCharges($event)"
+                                formControlName="country">
+                                <option class="" value="" [translate]="'SHIPPINGCARD.SELECTCOUNTRY'"></option>
+                                <option value="{{item._id}}" *ngFor="let item of countries">{{item?.country}}</option>
+                            </select>
+                            <div *ngIf="f['country'].touched && f['country'].invalid" class="error">
+                                <div *ngIf="f['country'].errors && f['country'].errors['required']"
+                                    [translate]="'SHIPPINGCARD.REQUIRED'"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <input class="customForm" type="text" (blur)="saveFormCookies('name',$event)"
+                                formControlName="name" placeholder="{{'SHIPPINGCARD.YOURNAME' | translate}}">
+                            <div *ngIf="f['name'].touched && f['name'].invalid" class="error">
+                                <div *ngIf="f['name'].errors && f['name'].errors['required']"
+                                    [translate]="'SHIPPINGCARD.REQUIRED'"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <input class="customForm" type="email" (blur)="saveFormCookies('email',$event)"
+                                formControlName="email" placeholder="{{'SHIPPINGCARD.EMAIL' | translate}}">
+                            <div *ngIf="f['email'].touched && f['email'].invalid" class="error">
+                                <div *ngIf="f['email'].errors && f['email'].errors['required']"
+                                    [translate]="'SHIPPINGCARD.REQUIRED'"></div>
+                                <div *ngIf="f['email'].errors && f['email'].errors['email']"
+                                    [translate]="'SHIPPINGCARD.VALIDEMAIL'"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <input class="customForm" type="text" (blur)="saveFormCookies('company',$event)"
+                                formControlName="company" placeholder="{{'SHIPPINGCARD.COMPANY' | translate}}">
+                        </div>
+                        <div>
+                            <input class="customForm" type="text" (blur)="saveFormCookies('address',$event)"
+                                formControlName="address" placeholder="{{'SHIPPINGCARD.ADDRESS' | translate}}">
+                            <div *ngIf="f['address'].touched && f['address'].invalid" class="error">
+                                <div *ngIf="f['address'].errors && f['address'].errors['required']"
+                                    [translate]="'SHIPPINGCARD.REQUIRED'"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <input class="customForm" type="text" (blur)="saveFormCookies('appartment',$event)"
+                                formControlName="appartment" placeholder="{{'SHIPPINGCARD.APPARTMENT' | translate}}">
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <input class="customForm" type="text" (blur)="saveFormCookies('city',$event)"
+                                    formControlName="city" placeholder="{{'SHIPPINGCARD.CITY' | translate}}">
+                                <div *ngIf="f['city'].touched && f['city'].invalid" class="error">
+                                    <div *ngIf="f['city'].errors && f['city'].errors['required']"
+                                        [translate]="'SHIPPINGCARD.REQUIRED'"></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <input class="customForm" type="text" (blur)="saveFormCookies('postalCode',$event)"
+                                    formControlName="postalCode"
+                                    placeholder="{{'SHIPPINGCARD.POSTALCODE' | translate}}">
+                                <div *ngIf="f['postalCode'].touched && f['postalCode'].invalid" class="error">
+                                    <div *ngIf="f['postalCode'].errors && f['postalCode'].errors['required']"
+                                        [translate]="'SHIPPINGCARD.REQUIRED'"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <input class="customForm" type="number" (blur)="saveFormCookies('phone',$event)"
+                                formControlName="phone" placeholder="{{'SHIPPINGCARD.PHONE' | translate}}"
+                                onKeyPress="if(this.value.length==16) return false;">
+                            <div *ngIf="f['phone'].touched && f['phone'].invalid" class="error">
+                                <div *ngIf="f['phone'].errors && f['phone'].errors['required']"
+                                    [translate]="'SHIPPINGCARD.REQUIRED'"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <input class="customForm" type="number" (blur)="saveFormCookies('vatNumber',$event)"
+                                formControlName="vatNumber" placeholder="{{'SHIPPINGCARD.VAT' | translate}}">
+                        </div>
+
+                        <h2 class="text-dark my-4" [translate]="'SHIPPINGCARD.SHIPPINGMETHOD'"></h2>
+                        <div>
+                            <select class="form-select px-4 py-2 " (blur)="saveFormCookies('shippingMethod',$event)"
+                                formControlName="shippingMethod">
+                                <option class="" value="" selected [translate]="'SHIPPINGCARD.SELECTMETHOD'"></option>
+                                <option value="{{item}}" *ngFor="let item of shippingMethods">{{item}}</option>
+                            </select>
+                            <div *ngIf="f['shippingMethod'].touched && f['shippingMethod'].invalid" class="error">
+                                <div *ngIf="f['shippingMethod'].errors && f['shippingMethod'].errors['required']"
+                                    [translate]="'SHIPPINGCARD.REQUIRED'"></div>
+                            </div>
+                        </div>
+                        <div class="text-center my-4">
+                            <button class="btn btn-dark py-3" (click)="submit();"
+                                [translate]="'SHIPPINGCARD.CONTINUE'"></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-1 col-md-1">
+                <div class="vertical_dotted_line"></div>
+            </div>
+            <div class="col-lg-4 col-md-4 my-5">
+                <h2 [translate]="'SHIPPINGCARD.SHIPPINGCART'"></h2>
+                <hr class="hr1 mb-3">
+                <!-- <div class="input-container">
+                    <input type="text" id="textInput" class="input-field" placeholder="Enter text">
+                    <button id="submitButton" class="input-button">Submit</button>
+                </div> -->
+                <div class="greyText">
+                    <div>
+                        <form [formGroup]="myForm">
+
+                            <label class="form-label" style="color:black; font-size: 16px; font-weight: 500;">
+                                {{'SHIPPINGCARD.DISCOUNTCOUPON' | translate}}
+                            </label>
+                            <div class="input-container" [ngClass]="{'discountMarginClass':!appliedCoupon}">
+                                <input type="text" formControlName="textInput" id="textInput" class="input-field"
+                                    placeholder="{{'SHIPPINGCARD.TYPECOUPON' | translate}}">
+                                <button id="submitButton" class="input-button" [disabled]="!myForm.value.textInput"
+                                    (click)="applyCoupon(myForm.value.textInput)">{{'SHIPPINGCARD.APPLY' |
+                                    translate}}</button>
+                            </div>
+                        </form>
+                        <div class="text-center">
+                            <button class="input-button1" *ngIf="appliedCoupon"
+                                [ngClass]="{'discountMarginClass':appliedCoupon}" (click)="removeCouponValue()">
+                                {{'SHIPPINGCARD.REMOVECOUPON' | translate}}</button>
+                        </div>
+                    </div>
+
+                    <div class="fs-6 mb-3" style="line-height: 25px; font-weight: 400;">{{'SHIPPINGCARD.QUANTITY' |
+                        translate}} <span style="float: right;" class="fw-bold fs-6 text-dark">{{cardQuantity}}</span>
+                    </div>
+                    <div class="fs-6" style="line-height: 25px; font-weight: 400;">{{'SHIPPINGCARD.SUBTOTAL' |
+                        translate}} <span style="float: right;" class="fw-bold fs-6 text-dark">{{cardQuantity*cardPrice
+                            | number : '1.2-2'}} {{currency}}</span></div>
+                    <div class="fs-6" style="line-height: 25px; font-weight: 400;">{{'SHIPPINGCARD.SHIPPINGCHARGES' |
+                        translate}} <span style="float: right;" class="fw-bold fs-6 text-dark">{{shippingCharges}}
+                            {{currency}}</span></div>
+                    <div class="fs-6" style="line-height: 25px; font-weight: 400;" *ngIf="appliedCoupon">
+                        {{'SHIPPINGCARD.COUPONDISCOUNT' | translate}}
+                        <span style="float: right;" class="fw-bold fs-6 text-dark">-{{couponDiscount}}
+                            {{currency}}</span>
+                    </div>
+                    <hr class="hr2">
+                    <div class="fs-6" style="line-height: 25px; font-weight: 400;" *ngIf="!appliedCoupon">
+                        {{'SHIPPINGCARD.TOTAL' | translate}}
+                        <span *ngIf="cardData?.type == 1 || cardData?.type == 2">({{'SHIPPINGCARD.INCLUDINGTAX' |
+                            translate}})</span> <span
+                            *ngIf="cardData?.type == 3 || cardData?.type == 4">({{'SHIPPINGCARD.PRETAX' |
+                            translate}})</span> <span style="float: right;"
+                            class="fw-bold fs-6 text-dark">{{(cardQuantity*cardPrice)+shippingCharges | number :
+                            '1.2-2'}} {{currency}}</span>
+                    </div>
+
+                    <div class="fs-6" style="line-height: 25px; font-weight: 400;" *ngIf="appliedCoupon">
+                        {{'SHIPPINGCARD.TOTAL' | translate}}
+                        <span *ngIf="cardData?.type == 1 || cardData?.type == 2">({{'SHIPPINGCARD.INCLUDINGTAX' |
+                            translate}})</span> <span
+                            *ngIf="cardData?.type == 3 || cardData?.type == 4">({{'SHIPPINGCARD.PRETAX' |
+                            translate}})</span> <span style="float: right;" class="fw-bold fs-6 text-dark">
+                            {{totalCharges | number :
+                            '1.2-2'}} {{currency}}</span>
+                    </div>
+
+
+                    <!-- <div class="fs-6" style="line-height: 25px; font-weight: 400;">({{'SHIPPINGCARD.INCLUDINGTAX' | translate}})</div> -->
+                    <!-- <div class="fs-6" style="line-height: 25px; font-weight: 400;">({{'SHIPPINGCARD.PRETAX' | translate}})</div> -->
+
+                </div>
+                <div class="shippingInfo my-4">
+                    <div class="fs-6 my-3 greyText"><span class="dot me-2"></span>{{'SHIPPINGCARD.SHIPPEDWITHIN' |
+                        translate}}</div>
+                    <div class="inline text-center">
+                        <img src="./../../../assets/shipping-card/fast.png" class="shippingIcon1 me-1" alt="fast image">
+                        <img src="./../../../assets/shipping-card/eco.png" class="shippingIcon1 me-1" alt="eco image">
+                        <img src="./../../../assets/shipping-card/secure.png" class="shippingIcon1 me-1"
+                            alt="secure image">
+                        <img src="./../../../assets/shipping-card/fully.png" class="shippingIcon1" alt="fully image">
+                    </div>
+                </div>
+                <div>
+                    <div class="my-3 form-check custom-checkbox">
+                        <input type="checkbox" class="form-check-input" [checked]="this.checked" id="termsAndCondition"
+                            (click)="toggleTermsAndCondition()" [ngClass]="{'form-check-input2':checked==true}">
+                        <label class="form-check-label">{{'CONTACTUS.IHAVEREAD' | translate}}</label>
+                        <span class="form-check-label2 point text-dark fw-bold" (click)="redirect()">
+                            {{'CONTACTUS.TERMSANDCONDITIONS' | translate}}</span>
+                    </div>
+                </div>
+                <!-- (click)="openCouponBox();" -->
+                <!-- <div class="text-center my-4">
+                    <button class="btn btn-dark py-3" 
+                        [translate]="'SHIPPINGCARD.COUPON'"></button>
+                </div> -->
+            </div>
+        </div>
+
+        <!-- section 1 -->
+        <div *ngIf="section == 1" class="row">
+            <div class="dashBorder col-lg-7 col-md-7 my-5 p-4">
+                <h2 class="" [translate]="'SHIPPINGCARD.PAYMENTMETHOD'"></h2>
+                <div class="card-box text-center p-4" (click)="sendCardDetails();">
+                    <img src="./../../../assets/shipping-card/PayU.png" alt="payu image">
+                </div>
+            </div>
+            <div class="col-lg-1 col-md-1">
+                <div class="vertical_dotted_line"></div>
+            </div>
+            <div class="col-lg-4 col-md-4 my-5">
+                <h2 [translate]="'SHIPPINGCARD.SHIPPINGCART'"></h2>
+                <hr class="hr1 mb-3">
+                <div class="greyText">
+                    <div class="fs-6 mb-3" style="line-height: 25px; font-weight: 400;">{{'SHIPPINGCARD.QUANTITY' |
+                        translate}} <span style="float: right;" class="fw-bold fs-6 text-dark">{{cardQuantity}}</span>
+                    </div>
+                    <div class="fs-6" style="line-height: 25px; font-weight: 400;">{{'SHIPPINGCARD.SUBTOTAL' |
+                        translate}} <span style="float: right;"
+                            class="fw-bold fs-6 text-dark">{{cardQuantity*cardPrice}} {{currency}}</span></div>
+                    <div class="fs-6" style="line-height: 25px; font-weight: 400;">{{'SHIPPINGCARD.SHIPPINGCHARGES' |
+                        translate}} <span style="float: right;" class="fw-bold fs-6 text-dark">{{shippingCharges}}
+                            {{currency}}</span></div>
+                    <div class="fs-6" style="line-height: 25px; font-weight: 400;" *ngIf="appliedCoupon">
+                        {{'SHIPPINGCARD.COUPONDISCOUNT' |
+                        translate}} <span style="float: right;" class="fw-bold fs-6 text-dark">-{{couponDiscount}}
+                            {{currency}}</span></div>
+                    <hr class="hr2">
+                    <div class="fs-6" style="line-height: 25px; font-weight: 400;" *ngIf="!appliedCoupon">
+                        {{'SHIPPINGCARD.TOTAL' | translate}}
+                        <span style="float: right;"
+                            class="fw-bold fs-6 text-dark">{{(cardQuantity*cardPrice)+shippingCharges}}
+                            {{currency}}</span>
+                    </div>
+                    <div class="fs-6" style="line-height: 25px; font-weight: 400;" *ngIf="appliedCoupon">
+                        {{'SHIPPINGCARD.TOTAL' | translate}}
+                        <span style="float: right;" class="fw-bold fs-6 text-dark">
+                            {{totalCharges | number :
+                            '1.2-2'}} {{currency}}</span>
+                    </div>
+                </div>
+                <div class="shippingInfo my-4">
+                    <div class="fs-6 my-3 greyText"><span class="dot me-2"></span>{{'SHIPPINGCARD.SHIPPEDWITHIN' |
+                        translate}}</div>
+                    <div class="inline text-center">
+                        <img src="./../../../assets/shipping-card/fast.png" class="shippingIcon1 me-1" alt="fast image">
+                        <img src="./../../../assets/shipping-card/eco.png" class="shippingIcon1 me-1" alt="eco image">
+                        <img src="./../../../assets/shipping-card/secure.png" class="shippingIcon1 me-1"
+                            alt="secure image">
+                        <img src="./../../../assets/shipping-card/fully.png" class="shippingIcon1" alt="fully image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<app-footer></app-footer>
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

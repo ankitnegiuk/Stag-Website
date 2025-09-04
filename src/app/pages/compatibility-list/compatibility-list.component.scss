@@ -1,0 +1,42 @@
+.main {
+    background-image: url('./../../../assets/about us/about\ us\ bg.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100%;
+    background-position: center;
+    object-fit: fill;
+}
+
+.accordion-button {
+    font-weight: 400;
+    color: black;
+    background-color: #DBDBDB!important;
+    border-radius: 10px!important;
+}
+
+.accordion-item {
+    border: 0!important;
+}
+
+.compatibility {
+    font-weight: 400;
+    font-size: 35px;
+    line-height: 50px;
+}
+
+.compatibilityText {
+    font-weight: 370;
+    font-size: 17px;
+    line-height: 23px;
+}
+
+@media only screen and (max-width: 767px) {
+    .main {
+        background-image: url('./../../../assets/about us/about\ us\ bg\ sm.webp');
+        background-size: cover;
+        background-repeat: no-repeat;
+        height: 40%;
+        background-position: center;
+        object-fit: fill;
+    }
+}

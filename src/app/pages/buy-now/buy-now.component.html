@@ -1,0 +1,773 @@
+<app-header></app-header>
+<div class="container">
+    <div class="cardBox my-5">
+        <div class="row">
+            <div class="col-lg-4 ">
+                <div *ngIf="side == 1">
+                    <div *ngIf="!showCustom && type != 5" class="creditCard text-white"
+                        [ngStyle]="{'background-color':cardColor}"
+                        [ngClass]="{'cards':type == 1,'cards2':type == 2 || type == 3 || type == 4}">
+                        <div *ngIf="type == 1 || type == 3 || type == 4">
+                            <div class="top" *ngFor="let i of [1,2,3]" [ngClass]="getOuterClass(i)">
+                                <div class="" *ngIf="showNFC && CheckPosition(i,'nfcPosition',cardDetails)"
+                                    [ngClass]="CheckPosition(i,'nfcPosition',cardDetails)">
+                                    <svg width="30" height="30" viewBox="0 0 46 46" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" [ngClass]="{
+                                        'nfc1':cardDetails.nfcPosition == 'topLeft',
+                                        'nfc2':cardDetails.nfcPosition == 'topRight',
+                                        'nfc3':cardDetails.nfcPosition == 'bottomLeft',
+                                        'nfc4':cardDetails.nfcPosition == 'bottomRight'}">
+                                        <path d="M13 18C15.5 20.5 15.8 25.7 13 28.5" stroke="none"
+                                            [style.stroke]="fillColor" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M18 15C21.7706 18.8095 22.223 26.7333 18 31" stroke="none"
+                                            [style.stroke]="fillColor" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M23 13C28.0274 18 28.6307 28.4 23 34" stroke="none"
+                                            [style.stroke]="fillColor" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M28 10C34.2843 16.1905 35.0384 29.0667 28 36" stroke="none"
+                                            [style.stroke]="fillColor" stroke-width="3" stroke-linecap="round" />
+                                    </svg>
+                                </div>
+
+                                <div class="name" *ngIf="CheckPosition(i,'namePosition',cardDetails)"
+                                    [ngClass]="CheckPosition(i,'namePosition',cardDetails)">
+                                    <div class="" *ngIf="cardDetails?.namePosition"
+                                        [ngStyle]="{'color':fillColor,'font-family': selectedFont }"
+                                        [ngClass]="{'lh':i == 3,'yourNameSize1':fontSize == 1,'yourNameSize2':fontSize == 2}">
+                                        {{name}}</div>
+                                </div>
+
+                                <div class="logo" *ngIf="showLogoFront">
+                                    <div class="" *ngIf="!showClose && CheckPosition(i,'logoPosition',cardDetails)"
+                                        [ngClass]="CheckPosition(i,'logoPosition',cardDetails)">
+                                        <img [ngStyle]="{'max-width':logoSize}" [src]="stagCardFrontLogoUrl" alt=""
+                                            [ngClass]="{'vabtm':i==3}">
+                                    </div>
+                                    <div class="" alt=""
+                                        *ngIf="showClose && CheckPosition(i,'logoPosition',cardDetails)"
+                                        [ngClass]="CheckPosition(i,'logoPosition',cardDetails)">
+                                        <img [src]="imageURL" class=""
+                                            [ngStyle]="{'max-width':logoSize3,'max-height':logoSize4,'margin-left':frontMarginLeft,'margin-top':frontMarginTop,'margin-bottom':frontMarginBottom,'margin-right':frontMarginRight}"
+                                            alt="" [ngClass]="{'vabtm':i==3,'logopos':logoPos,'logopos2':logoPos2}">
+                                    </div>
+                                </div>
+
+                                <div class="qr"
+                                    *ngIf="(showQR && type != 3) && CheckPosition(i,'QRPosition',cardDetails)"
+                                    [ngClass]="CheckPosition(i,'QRPosition',cardDetails)">
+                                    <img src="assets/buy now/qr.webp" width="52px" alt="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div *ngIf="type == 2">
+                            <div class="top" *ngFor="let i of [1,2,3]" [ngClass]="getOuterClass(i)">
+                                <div class="" *ngIf="showNFC && CheckPosition(i,'nfcPosition',cardDetails)"
+                                    [ngClass]="CheckPosition(i,'nfcPosition',cardDetails)">
+                                    <svg width="30" height="30" viewBox="0 0 46 46" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" [ngClass]="{
+                                        'nfc1':cardDetails.nfcPosition == 'topLeft',
+                                        'nfc2':cardDetails.nfcPosition == 'topRight',
+                                        'nfc3':cardDetails.nfcPosition == 'bottomLeft',
+                                        'nfc4':cardDetails.nfcPosition == 'bottomRight'}">
+                                        <path d="M13 18C15.5 20.5 15.8 25.7 13 28.5" stroke="none"
+                                            [style.stroke]="fillColor" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M18 15C21.7706 18.8095 22.223 26.7333 18 31" stroke="none"
+                                            [style.stroke]="fillColor" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M23 13C28.0274 18 28.6307 28.4 23 34" stroke="none"
+                                            [style.stroke]="fillColor" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M28 10C34.2843 16.1905 35.0384 29.0667 28 36" stroke="none"
+                                            [style.stroke]="fillColor" stroke-width="3" stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                                <div class="name" *ngIf="CheckPosition(i,'namePosition',cardDetails)"
+                                    [ngClass]="CheckPosition(i,'namePosition',cardDetails)">
+                                    <div class="" *ngIf="cardDetails?.namePosition" [ngStyle]="{'color':fillColor}"
+                                        [ngClass]="{'lh':i == 3,'yourNameSize':fontSize == 1,'yourNameSize2':fontSize == 2}">
+                                        {{name}}</div>
+                                </div>
+
+                                <div class="logo">
+                                    <div class="yourLogo logo" alt=""
+                                        *ngIf="CheckPosition(i,'logoPosition',cardDetails)"
+                                        [ngClass]="CheckPosition(i,'logoPosition',cardDetails)">
+                                        <img [src]="stagCardFrontLogoUrl" width="100px" alt=""
+                                            [ngClass]="{'vabtm':i==3}">
+                                    </div>
+                                </div>
+
+                                <div class="qr" *ngIf="showQR && CheckPosition(i,'QRPosition',cardDetails)"
+                                    [ngClass]="CheckPosition(i,'QRPosition',cardDetails)">
+                                    <img class="" src="assets/buy now/qr.webp" alt="" width="53px">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="type == 5 && !showCustom" class="creditCard cards2">
+
+                    </div>
+
+                    <div *ngIf="showCustom" class="customCard"
+                        [ngClass]="{'cards':type == 1,'cards2':type == 2 || type == 3 || type == 4 || type == 5}">
+                        <img class="customCard" style="border: 1px solid black;" [src]="customCardUrl">
+                    </div>
+                </div>
+                <div *ngIf="side == 2">
+                    <div *ngIf="!showBackQR">
+                        <div class="text-white cards" [ngStyle]="{'background-color':cardColorBack}"
+                            [ngClass]="{'cards':type == 1,'cards2':type == 2 || type == 3 || type == 4 || type == 5,'creditCard':!customCardUrlBack}">
+                            <div *ngIf="showLogo && !showBackQR && !showCustomBack">
+                                <div *ngIf="(!backshowClose && type == 1 && !showCustomBack) || (!backshowClose && type == 2) || (!backshowClose && type == 3 && !customCardUrlBack) || (!backshowClose && type == 4)"
+                                    class="yourLogo2"> <img [ngStyle]="{'max-width':backlogoSize}"
+                                        [src]="stagCardBackLogoUrl"> </div>
+                                <div *ngIf="backshowClose" class="yourLogo3"><img [src]="imageURL2" class="cover"
+                                        [ngStyle]="{'max-width':backlogoSize1,'max-height':backlogoSize2}" alt=""></div>
+                            </div>
+                        </div>
+                        <div *ngIf="showCustomBack && type != 2" class="customCard"
+                            [ngClass]="{'cards':type == 1,'cards2':type == 2 || type == 3 || type == 4 || type == 5}">
+                            <img class="customCard" style="border: 1px solid black;" [src]="customCardUrlBack">
+                        </div>
+                    </div>
+                    <div *ngIf="showBackQR" style="position: relative;">
+                        <div *ngIf="!showCustomBack" class="text-white cards"
+                            [ngStyle]="{'background-color':cardColorBack}"
+                            [ngClass]="{'cards':type == 1,'cards2':type == 2 || type == 3 || type == 4 || type == 5,'creditCard':!customCardUrlBack}">
+                            <div *ngIf="showLogo">
+                                <div class="top">
+                                    <img style="float: left;" class="" src="assets/buy now/qr.webp" alt="" width="53px">
+                                </div>
+                                <div class="top"></div>
+                                <div class="top" style="line-height: 68px;">
+                                    <div *ngIf="showLogo" style="float: right;">
+                                        <div *ngIf="(!backshowClose && type == 1) ||(!backshowClose && type == 2) || (!backshowClose && type == 3 && !customCardUrlBack) || (!backshowClose && type == 4)"
+                                            class=""> <img [ngStyle]="{'max-width':backlogoSize}"
+                                                [src]="stagCardBackLogoUrl"> </div>
+                                        <div *ngIf="backshowClose" class=""><img [src]="imageURL2" class="cover"
+                                                [ngStyle]="{'max-width':backlogoSize1,'max-height':backlogoSize2,'right':backRight,'bottom':backBottom}"
+                                                [ngClass]="{'logopos':backshowClose}" alt=""></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="!showLogo">
+                                <div class="top"></div>
+                                <div class="top"><img class="center" src="assets/buy now/qr.webp" alt="" width="53px">
+                                </div>
+                                <div class="top"></div>
+                            </div>
+                        </div>
+
+                        <!-- custom back -->
+                        <div *ngIf="showCustomBack && type != 2" class="customCard"
+                            [ngClass]="{'cards':type == 1,'cards2':type == 2 || type == 3 || type == 4 || type == 5}">
+                            <img class="customCard" style="border: 1px solid black;" [src]="customCardUrlBack">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-lg-1">
+                <div class="vertical_dotted_line"></div>
+            </div>
+            <div class="col-lg-6 px-5">
+
+
+
+                <h2 *ngIf="(type == 1 || type == 3 || type == 4)" class="my-4 text-center">{{'BUYNOW.PLEASEENTER' |
+                    translate}}</h2>
+                <h2 *ngIf="type == 2" class="my-4">{{'BUYNOW.CHOOSECOLOR' | translate}}</h2>
+                <h2 *ngIf="type == 5" class="my-4 text-center">{{'BUYNOW.FULLYCUSTOMIZED' | translate}}</h2>
+                <div class="row justify-content-evenly">
+                    <div class="col-sm-4 text-center mb-3" [ngClass]="{'borderBtm':side == 1}">
+                        <span class="fw-bold" style="cursor: pointer;" (click)="flipCard(1)">{{'BUYNOW.FRONTSIDE' |
+                            translate}}</span>
+                    </div>
+                    <div class="col-sm-4 text-center mb-3" [ngClass]="{'borderBtm':side == 2}">
+                        <span class="fw-bold" style="cursor: pointer;" (click)="flipCard(2)">{{'BUYNOW.BACKSIDE' |
+                            translate}}</span>
+                    </div>
+                </div>
+
+                <div *ngIf="type == 1 || type == 3 || type == 4" class="ShowLogoDirection">
+                    <h3 *ngIf="side == 1 && !showCustom && showLogoFront" class="mb-3">{{'BUYNOW.LOGOSIZE' | translate}}
+                    </h3>
+                    <h3 *ngIf="side == 2 && !showCustomBack && showLogo" class="mb-3">{{'BUYNOW.LOGOSIZE' | translate}}
+                    </h3>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div *ngIf="side == 1 && !showCustom && showLogoFront">
+                                <input type="range" *ngIf="!showClose" [(ngModel)]="logoSize"
+                                    (ngModelChange)="resizeLogo(logoSize)" min="9" max="150"
+                                    class="form-range custom-range" id="customRange1">
+                                <input type="range" *ngIf="showClose" [(ngModel)]="logoSize"
+                                    (ngModelChange)="resizeLogo(logoSize)" min="25" max="150"
+                                    class="form-range custom-range" id="customRange1">
+                            </div>
+                            <div *ngIf="side == 2 && !showCustomBack && showLogo">
+                                <input type="range" *ngIf="!backshowClose" [(ngModel)]="backlogoSize"
+                                    (ngModelChange)="resizeLogo(backlogoSize)" min="9" max="150"
+                                    class="form-range custom-range" id="customRange1">
+                                <input type="range" *ngIf="backshowClose" [(ngModel)]="backlogoSize"
+                                    (ngModelChange)="resizeLogo(backlogoSize)" min="25" max="150"
+                                    class="form-range custom-range" id="customRange1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="type == 1 || type == 3 || type == 4" class="ShowLogoDirection">
+                    <h3 *ngIf="side == 1 && showClose && !showCustom && showLogoFront" class="mt-2 mb-3">
+                        {{'BUYNOW.LOGODIRECTION' | translate}}</h3>
+                    <h3 *ngIf="side == 2 && backshowClose && !showCustomBack && showBackQR && showLogo"
+                        class="mt-4 mb-3">{{'BUYNOW.LOGODIRECTION' | translate}}</h3>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div *ngIf="side == 1 && showClose && !showCustom && showLogoFront">
+                                <div>
+                                    <label>{{'BUYNOW.MOVEVERTICALLY' | translate}}</label>
+                                    <input type="range"
+                                        *ngIf="cardDetails.logoPosition == 'topLeft' || cardDetails.logoPosition == 'topRight' || cardDetails.logoPosition == 'topCenter' || cardDetails.logoPosition == 'midLeft' || cardDetails.logoPosition == 'midRight' || cardDetails.logoPosition == 'midCenter'"
+                                        [(ngModel)]="frontMarginTop" (ngModelChange)="moveTop(frontMarginTop)" min="-20"
+                                        max="20" class="form-range custom-range">
+                                    <input type="range"
+                                        *ngIf="cardDetails.logoPosition == 'bottomLeft' || cardDetails.logoPosition == 'bottomRight' || cardDetails.logoPosition == 'bottomCenter'"
+                                        [(ngModel)]="frontMarginBottom" (ngModelChange)="moveBottom(frontMarginBottom)"
+                                        min="-20" max="20" class="form-range custom-range">
+                                </div>
+                                <div>
+                                    <label>{{'BUYNOW.MOVEHORIZONTALLY' | translate}}</label>
+                                    <input type="range"
+                                        *ngIf="cardDetails.logoPosition == 'topLeft' || cardDetails.logoPosition == 'bottomLeft' || cardDetails.logoPosition == 'midLeft' || cardDetails.logoPosition == 'topCenter' || cardDetails.logoPosition == 'midCenter' || cardDetails.logoPosition == 'bottomCenter'"
+                                        [(ngModel)]="frontMarginLeft" (ngModelChange)="moveLeft(frontMarginLeft)"
+                                        min="-20" max="20" class="form-range custom-range">
+                                    <input type="range"
+                                        *ngIf="cardDetails.logoPosition == 'bottomRight' || cardDetails.logoPosition == 'topRight' || cardDetails.logoPosition == 'midRight'"
+                                        [(ngModel)]="frontMarginRight" (ngModelChange)="moveRight(frontMarginRight)"
+                                        min="-20" max="20" class="form-range custom-range">
+                                </div>
+                            </div>
+                            <div *ngIf="side == 2 && backshowClose && showBackQR && !showCustomBack && showLogo">
+                                <div>
+                                    <label>{{'BUYNOW.MOVEVERTICALLY' | translate}}</label>
+                                    <input type="range" [(ngModel)]="backBottom" (ngModelChange)="moveTop(backBottom)"
+                                        min="-20" max="20" class="form-range custom-range">
+                                </div>
+                                <div>
+                                    <label>{{'BUYNOW.MOVEHORIZONTALLY' | translate}}</label>
+                                    <input type="range" [(ngModel)]="backRight" (ngModelChange)="moveLeft(backRight)"
+                                        min="-20" max="20" class="form-range custom-range">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="my-3">
+                    <div class="row my-3" *ngIf="side == 1 && !showCustom">
+                        <div class="col-sm-5">
+                            <div class="my-1" *ngIf="type == 1 || (type == 3 && showNFC) || type == 4">
+                                {{'BUYNOW.SELECTNFCTEXTCOLOR' | translate}}</div>
+                            <div class="my-1" *ngIf="type == 2">{{'BUYNOW.SELECTNFCCOLOR' | translate}}</div>
+                        </div>
+                        <div class="col-sm-2">
+                            <div *ngIf="type == 1 || type == 2 || (type == 3 && showNFC) || type == 4"><input
+                                    [(ngModel)]="fillColor" style="cursor: pointer;" type="color" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-5" *ngIf="side == 1 && !showCustom">
+                            <div class="my-1" *ngIf="type != 5">{{'BUYNOW.SELECTCOLOR' | translate}}</div>
+                        </div>
+                        <div class="col-sm-2" *ngIf="side == 1 && !showCustom">
+                            <div *ngIf="type == 1 || type == 3 || type == 4"><input [(ngModel)]="cardColor"
+                                    style="cursor: pointer;" type="color" class="form-control"></div>
+                        </div>
+
+                        <div class="col-sm-5" *ngIf="side == 2 && !showCustomBack">
+                            <div class="my-1" *ngIf="type != 5">{{'BUYNOW.SELECTCOLOR' | translate}}</div>
+                        </div>
+                        <div class="col-sm-2" *ngIf="side == 2 && !showCustomBack">
+                            <div *ngIf="type == 1 || type == 3 || type == 4"><input [(ngModel)]="cardColorBack"
+                                    style="cursor: pointer;" type="color" class="form-control"></div>
+                        </div>
+
+                    </div>
+
+                    <div *ngIf="type == 1 || type == 2 || type == 3 || type == 4" class="">
+                        <div *ngIf="side == 1 && !showCustom" [ngClass]="{'my-4':showLogoFront,'mt-4':!showLogoFront}">
+                            <span class="dot dot1 me-2" (click)="changeCardColor('dot1')"></span>
+                            <span class="dot dot2 me-2" (click)="changeCardColor('dot2')"></span>
+                            <span class="dot dot3 me-2" (click)="changeCardColor('dot3')"></span>
+                            <!-- <span class="dot dot4 me-2" (click)="changeCardColor('dot4')"></span>
+                        <span class="dot dot5" (click)="changeCardColor('dot5')"></span> -->
+                        </div>
+                        <div *ngIf="side == 2 && !showCustomBack" [ngClass]="{'my-4':showLogo,'mt-4':!showLogo}">
+                            <span class="dot dot1 me-2" (click)="changeCardColor('dot1')"></span>
+                            <span class="dot dot2 me-2" (click)="changeCardColor('dot2')"></span>
+                            <span class="dot dot3 me-2" (click)="changeCardColor('dot3')"></span>
+                            <!-- <span class="dot dot4 me-2" (click)="changeCardColor('dot4')"></span>
+                        <span class="dot dot5" (click)="changeCardColor('dot5')"></span> -->
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="(side == 1 && !showCustom) && !showClose">
+                        <div class="col-sm-6"
+                            *ngIf="(side == 1 && type == 2) || (side == 1 && type == 1) && showLogoFront">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input point" (click)="changeLogoColor(1)"
+                                            [checked]="logoShade == true" type="radio" name="frontshade"
+                                            id="frontshade1">
+                                        <label class="form-check-label" for="frontshade1">{{'BUYNOW.LIGHTLOGO' |
+                                            translate}}</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input point" (click)="changeLogoColor(2)"
+                                            [checked]="logoShade == false" type="radio" name="frontshade"
+                                            id="frontshade2">
+                                        <label class="form-check-label" for="frontshade2">{{'BUYNOW.DARKLOGO' |
+                                            translate}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="(side == 2 && !showCustomBack) && !backshowClose">
+                        <div class="col-sm-6" *ngIf="(side == 2 && type == 2) || (side == 2 && type == 1) && showLogo">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input point" (click)="changeLogoColor(1)"
+                                            [checked]="logoShade1 == true" type="radio" name="backshade"
+                                            id="backshade1">
+                                        <label class="form-check-label" for="backshade1">{{'BUYNOW.LIGHTLOGO' |
+                                            translate}}</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input point" (click)="changeLogoColor(2)"
+                                            [checked]="logoShade1 == false" type="radio" name="backshade"
+                                            id="backshade2">
+                                        <label class="form-check-label" for="backshade2">{{'BUYNOW.DARKLOGO' |
+                                            translate}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ">
+                        <div class="col-sm-6">
+                            <input type="text" *ngIf="type == 1 && side == 1 && !showCustom" [(ngModel)]="name"
+                                class="customForm" maxlength="26" placeholder="{{'BUYNOW.YOURNAME' | translate}}">
+                            <div *ngIf="(type == 1 || type == 4) && side == 1 && !showCustom">
+                                <select class="form-select point mt-3" #any1
+                                    (change)="onFontSelectionChange(any1.value)">
+                                    <option *ngFor="let font of fontOptions" [value]="font"
+                                        [selected]="font == selectedFont">
+                                        {{font}}
+                                    </option>
+                                </select>
+                                <p class="mt-3 fontDFamily" [ngStyle]="{'font-family': selectedFont }">
+                                    {{'BUYNOW.SELECTEDFONT' | translate}} {{ selectedFont }}</p>
+                            </div>
+                            <div *ngIf="side == 1 && !showCustom && showLogoFront">
+                                <div class="circle" title="Remove logo" *ngIf="showClose" (click)="removeLogo()"><i
+                                        class="fas fa-close close"></i></div>
+                                <h3 class="mt-4 mb-3" *ngIf="type == 1 || type == 3 || type == 4 ">{{'BUYNOW.UPLOADLOGO'
+                                    | translate}}</h3>
+                                <div *ngIf="type == 1 || type == 3 || type == 4">
+                                    <label class="hoverable" for="fileInput">
+                                        <img [ngClass]="{'uploadImg':!showClose,'customLogo':showClose}"
+                                            [src]="imageURL ? imageURL : 'assets/buy now/demo logo.webp'">
+                                    </label>
+                                    <input id="fileInput" accept="image/png, image/jpeg" type='file'
+                                        (change)="onSelectFile($event)">
+                                </div>
+                            </div>
+
+                            <div *ngIf="side == 2 && !showCustomBack && showLogo">
+                                <div class="circle" title="Remove logo" *ngIf="backshowClose" (click)="removeLogo()"><i
+                                        class="fas fa-close close"></i></div>
+                                <h3 class="mt-4 mb-3" *ngIf="type == 1 || type == 3 || type == 4">{{'BUYNOW.UPLOADLOGO'
+                                    | translate}}</h3>
+                                <div *ngIf="type == 1 || type == 3 || type == 4">
+                                    <label class="hoverable" for="fileInput2">
+                                        <img [ngClass]="{'uploadImg':!backshowClose,'customLogo':backshowClose}"
+                                            [src]="imageURL2 ? imageURL2 : 'assets/buy now/demo logo.webp'">
+                                    </label>
+                                    <input id="fileInput2" accept="image/png, image/jpeg" type='file'
+                                        (change)="onSelectFile2($event)">
+                                </div>
+                            </div>
+
+                            <div *ngIf="type == 3">
+                                <h3 class="mt-4 mb-3">{{'BUYNOW.QUANTITY' | translate}}</h3>
+                                <div><span><button type="button" [disabled]="quantity <= 1" class="btn btn-light me-2"
+                                            (click)="decreaseQuantity()">-</button></span> <input type="number"
+                                        class="quantityBox" (keyup)="checkQuantity()"
+                                        [(ngModel)]="quantity"><span><button type="button" class="ms-2 btn btn-light"
+                                            (click)="increaseQuantity()">+</button></span></div>
+                            </div>
+
+                            <div *ngIf="!showCustom">
+                                <div *ngIf="showQR == true">
+                                    <div class="my-4" *ngIf="(type == 1 || type == 4) && side == 1">{{'BUYNOW.DELETEQR'
+                                        | translate}}</div>
+                                    <div class="my-4" *ngIf="(type == 1 || type == 4) && side == 1"><button
+                                            class="btn btn-dark deleteBtn" (click)="deleteQr()"><i
+                                                class="fa fa-trash"></i> &nbsp; {{'BUYNOW.DELETE' | translate}}</button>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="showQR == false">
+                                    <div class="my-4" *ngIf="(type == 1 || type == 4) && side == 1">{{'BUYNOW.ADDQRCODE'
+                                        | translate}}</div>
+                                    <div class="my-4" *ngIf="(type == 1 || type == 4) && side == 1"><button
+                                            class="btn btn-dark deleteBtn" (click)="showQrCode()">{{'BUYNOW.ADDQR' |
+                                            translate}}</button></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div *ngIf="showBackQR == true">
+                                    <div class="my-4"
+                                        *ngIf="(type != 2 && type != 3 && (showCustom == true && showCustomBack == false)) && side == 2">
+                                        {{'BUYNOW.DELETEQR' | translate}}</div>
+                                    <div class="my-4"
+                                        *ngIf="(type != 2 && type != 3 && (showCustom == true && showCustomBack == false)) && side == 2">
+                                        <button class="btn btn-dark deleteBtn" (click)="deleteBackQr()"><i
+                                                class="fa fa-trash"></i> &nbsp; {{'BUYNOW.DELETE' | translate}}</button>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="showBackQR == false">
+                                    <div class="my-4"
+                                        *ngIf="(type != 2 && type != 3 && (showCustom == true && showCustomBack == false)) && side == 2">
+                                        {{'BUYNOW.ADDQRCODE' | translate}}</div>
+                                    <div class="my-4"
+                                        *ngIf="(type != 2 && type != 3 && (showCustom == true && showCustomBack == false)) && side == 2">
+                                        <button class="btn btn-dark deleteBtn"
+                                            (click)="showBackQrCode()">{{'BUYNOW.ADDQR' | translate}}</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="!showCustom">
+                                <div *ngIf="showNFC == true">
+                                    <div class="my-4"
+                                        *ngIf="(type == 1 && side == 1) || (type == 3 && side == 1) || (type == 4 && side == 1)">
+                                        {{'BUYNOW.DELETENFC' | translate}}</div>
+                                    <div class="my-4"
+                                        *ngIf="(type == 1 && side == 1) || (type == 3 && side == 1) || (type == 4 && side == 1)">
+                                        <button class="btn btn-dark deleteBtn2" (click)="toggleNFC()"><i
+                                                class="fa fa-trash"></i> &nbsp;{{'BUYNOW.DELETENFC' |
+                                            translate}}</button>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="showNFC == false">
+                                    <div class="my-4"
+                                        *ngIf="(type == 1 && side == 1) || (type == 3 && side == 1) || (type == 4 && side == 1)">
+                                        {{'BUYNOW.ADDNFCLOGO' | translate}}</div>
+                                    <div class="my-4"
+                                        *ngIf="(type == 1 && side == 1) || (type == 3 && side == 1) || (type == 4 && side == 1)">
+                                        <button class="btn btn-dark deleteBtn2"
+                                            (click)="toggleNFC()">{{'BUYNOW.ADDNFCLOGO' | translate}}</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="!showCustom">
+                                <div *ngIf="showLogoFront == true">
+                                    <div class="my-4" *ngIf="(type == 1 && side == 1)">{{'BUYNOW.DELETELOGO' |
+                                        translate}}</div>
+                                    <div class="my-4" *ngIf="(type == 1 && side == 1)"><button
+                                            class="btn btn-dark deleteBtn2" (click)="toggleLogoFront()"><i
+                                                class="fa fa-trash"></i> &nbsp;{{'BUYNOW.DELETELOGO' |
+                                            translate}}</button></div>
+                                </div>
+
+                                <div *ngIf="showLogoFront == false">
+                                    <div class="my-4" *ngIf="(type == 1 && side == 1)">{{'BUYNOW.ADDLOGO' | translate}}
+                                    </div>
+                                    <div class="my-4" *ngIf="(type == 1 && side == 1)"><button
+                                            class="btn btn-dark deleteBtn2"
+                                            (click)="toggleLogoFront()">{{'BUYNOW.ADDLOGO' | translate}}</button></div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="!showCustomBack">
+                                <div *ngIf="showLogo == true">
+                                    <div class="my-4" *ngIf="(type == 4 || type == 1) && side == 2">
+                                        {{'BUYNOW.DELETELOGO' | translate}}</div>
+                                    <div class="my-4" *ngIf="(type == 4 || type == 1) && side == 2"><button
+                                            class="btn btn-dark deleteBtn2" (click)="toggleLogo()"><i
+                                                class="fa fa-trash"></i> &nbsp;{{'BUYNOW.DELETELOGO' |
+                                            translate}}</button></div>
+                                </div>
+
+                                <div *ngIf="showLogo == false">
+                                    <div class="my-4" *ngIf="(type == 4 || type == 1) && side == 2">{{'BUYNOW.ADDLOGO' |
+                                        translate}}</div>
+                                    <div class="my-4" *ngIf="(type == 4 || type == 1) && side == 2"><button
+                                            class="btn btn-dark deleteBtn2" (click)="toggleLogo()">{{'BUYNOW.ADDLOGO' |
+                                            translate}}</button></div>
+                                </div>
+                            </div>
+
+
+                            <!-- <div [ngClass]="{'my-4':!showCustom}" *ngIf="type != 2">{{'BUYNOW.UPLOADCUSTOM' | translate}}</div> -->
+                            <div class="my-4" *ngIf="type != 2">{{'BUYNOW.UPLOADCUSTOM' | translate}}</div>
+                            <div *ngIf="side == 1 && type != 2" style="position: relative;">
+                                <div class="file-input">
+                                    <input type="file" accept="image/png, image/jpeg"
+                                        (change)="uploadCustomCard($event)" name="file-input" id="file-input"
+                                        class="file-input__input" />
+                                    <label *ngIf="!showCustom" class="file-input__label" for="file-input">
+                                        <svg style="color:black" aria-hidden="true" focusable="false" data-prefix="fas"
+                                            data-icon="upload" class="svg-inline--fa fa-upload fa-w-16" role="img"
+                                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                            <path fill="currentColor"
+                                                d="M296 384h-80c-13.3 0-24-10.7-24-24V192h-87.7c-17.8 0-26.7-21.5-14.1-34.1L242.3 5.7c7.5-7.5 19.8-7.5 27.3 0l152.2 152.2c12.6 12.6 3.7 34.1-14.1 34.1H320v168c0 13.3-10.7 24-24 24zm216-8v112c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V376c0-13.3 10.7-24 24-24h136v8c0 30.9 25.1 56 56 56h80c30.9 0 56-25.1 56-56v-8h136c13.3 0 24 10.7 24 24zm-124 88c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20zm64 0c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20z">
+                                            </path>
+                                        </svg>
+                                        <span class="text-dark">{{'BUYNOW.UPLOAD' | translate}}</span>
+                                    </label>
+                                    <div *ngIf="showCustom">
+                                        <div class="my-4">
+                                            <button class="btn btn-dark"
+                                                (click)="removeCustomCard()">{{'BUYNOW.REMOVECUSTOM' |
+                                                translate}}</button>
+                                        </div>
+                                    </div>
+                                    <span class="ms-3" style="color:#868F96">{{customCardFileName}}</span>
+                                </div>
+                            </div>
+                            <div *ngIf="side == 2 && type != 2" style="position: relative;">
+                                <div class="file-input">
+                                    <input type="file" accept="image/png, image/jpeg"
+                                        (change)="uploadCustomCardBack($event)" name="file-input" id="file-input"
+                                        class="file-input__input" />
+                                    <label *ngIf="!showCustomBack" class="file-input__label" for="file-input">
+                                        <svg style="color:black" aria-hidden="true" focusable="false" data-prefix="fas"
+                                            data-icon="upload" class="svg-inline--fa fa-upload fa-w-16" role="img"
+                                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                            <path fill="currentColor"
+                                                d="M296 384h-80c-13.3 0-24-10.7-24-24V192h-87.7c-17.8 0-26.7-21.5-14.1-34.1L242.3 5.7c7.5-7.5 19.8-7.5 27.3 0l152.2 152.2c12.6 12.6 3.7 34.1-14.1 34.1H320v168c0 13.3-10.7 24-24 24zm216-8v112c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V376c0-13.3 10.7-24 24-24h136v8c0 30.9 25.1 56 56 56h80c30.9 0 56-25.1 56-56v-8h136c13.3 0 24 10.7 24 24zm-124 88c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20zm64 0c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20z">
+                                            </path>
+                                        </svg>
+                                        <span class="text-dark">{{'BUYNOW.UPLOAD' | translate}}</span>
+                                    </label>
+                                    <div *ngIf="showCustomBack">
+                                        <div class="my-4">
+                                            <button class="btn btn-dark"
+                                                (click)="removeCustomCard()">{{'BUYNOW.REMOVECUSTOM' |
+                                                translate}}</button>
+                                        </div>
+                                    </div>
+                                    <span class="ms-3" style="color:#868F96">{{customCardBackFileName}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div>
+                                <div *ngIf="type == 1 && side == 1 && !showCustom">
+                                    <h3 class="mt-4 mb-3">{{'BUYNOW.FONTSIZE' | translate}}</h3>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="form-check" (click)="changeFontSize(1)">
+                                                <input class="form-check-input point" checked type="radio"
+                                                    name="flexRadioDefault" id="flexRadioDefault1">
+                                                <label class="form-check-label"
+                                                    for="flexRadioDefault1">{{'BUYNOW.STANDARD' | translate}}</label>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="type == 1" class="col-sm-6">
+                                            <div class="form-check" (click)="changeFontSize(2)">
+                                                <input class="form-check-input point" type="radio"
+                                                    name="flexRadioDefault" id="flexRadioDefault1">
+                                                <label class="form-check-label" for="flexRadioDefault1">{{'BUYNOW.SMALL'
+                                                    | translate}}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="type == 1 || type == 3 || type == 4" class="ShowLogoDirection1">
+                                    <h3 *ngIf="side == 1 && !showCustom && showLogoFront" class="mt-4 mb-3">
+                                        {{'BUYNOW.LOGOSIZE' | translate}}</h3>
+                                    <h3 *ngIf="side == 2 && !showCustomBack && showLogo" class="mt-4 mb-3">
+                                        {{'BUYNOW.LOGOSIZE' | translate}}</h3>
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div *ngIf="side == 1 && !showCustom && showLogoFront">
+                                                <input type="range" *ngIf="!showClose" [(ngModel)]="logoSize"
+                                                    (ngModelChange)="resizeLogo(logoSize)" min="9" max="150"
+                                                    class="form-range custom-range" id="customRange1">
+                                                <input type="range" *ngIf="showClose" [(ngModel)]="logoSize"
+                                                    (ngModelChange)="resizeLogo(logoSize)" min="25" max="150"
+                                                    class="form-range custom-range" id="customRange1">
+                                            </div>
+                                            <div *ngIf="side == 2 && !showCustomBack && showLogo">
+                                                <input type="range" *ngIf="!backshowClose" [(ngModel)]="backlogoSize"
+                                                    (ngModelChange)="resizeLogo(backlogoSize)" min="9" max="150"
+                                                    class="form-range custom-range" id="customRange1">
+                                                <input type="range" *ngIf="backshowClose" [(ngModel)]="backlogoSize"
+                                                    (ngModelChange)="resizeLogo(backlogoSize)" min="25" max="150"
+                                                    class="form-range custom-range" id="customRange1">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="type == 1 || type == 3 || type == 4" class="ShowLogoDirection1">
+                                    <h3 *ngIf="side == 1 && showClose && !showCustom && showLogoFront"
+                                        class="mt-4 mb-3">{{'BUYNOW.LOGODIRECTION' | translate}}</h3>
+                                    <h3 *ngIf="side == 2 && backshowClose && !showCustomBack && showBackQR && showLogo"
+                                        class="mt-4 mb-3">{{'BUYNOW.LOGODIRECTION' | translate}}</h3>
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div *ngIf="side == 1 && showClose && !showCustom && showLogoFront">
+                                                <div>
+                                                    <label>{{'BUYNOW.MOVEVERTICALLY' | translate}}</label>
+                                                    <input type="range"
+                                                        *ngIf="cardDetails.logoPosition == 'topLeft' || cardDetails.logoPosition == 'topRight' || cardDetails.logoPosition == 'topCenter' || cardDetails.logoPosition == 'midLeft' || cardDetails.logoPosition == 'midRight' || cardDetails.logoPosition == 'midCenter'"
+                                                        [(ngModel)]="frontMarginTop"
+                                                        (ngModelChange)="moveTop(frontMarginTop)" min="-20" max="20"
+                                                        class="form-range custom-range">
+                                                    <input type="range"
+                                                        *ngIf="cardDetails.logoPosition == 'bottomLeft' || cardDetails.logoPosition == 'bottomRight' || cardDetails.logoPosition == 'bottomCenter'"
+                                                        [(ngModel)]="frontMarginBottom"
+                                                        (ngModelChange)="moveBottom(frontMarginBottom)" min="-20"
+                                                        max="20" class="form-range custom-range">
+                                                </div>
+                                                <div>
+                                                    <label>{{'BUYNOW.MOVEHORIZONTALLY' | translate}}</label>
+                                                    <input type="range"
+                                                        *ngIf="cardDetails.logoPosition == 'topLeft' || cardDetails.logoPosition == 'bottomLeft' || cardDetails.logoPosition == 'midLeft' || cardDetails.logoPosition == 'topCenter' || cardDetails.logoPosition == 'midCenter' || cardDetails.logoPosition == 'bottomCenter'"
+                                                        [(ngModel)]="frontMarginLeft"
+                                                        (ngModelChange)="moveLeft(frontMarginLeft)" min="-20" max="20"
+                                                        class="form-range custom-range">
+                                                    <input type="range"
+                                                        *ngIf="cardDetails.logoPosition == 'bottomRight' || cardDetails.logoPosition == 'topRight' || cardDetails.logoPosition == 'midRight'"
+                                                        [(ngModel)]="frontMarginRight"
+                                                        (ngModelChange)="moveRight(frontMarginRight)" min="-20" max="20"
+                                                        class="form-range custom-range">
+                                                </div>
+                                            </div>
+                                            <div
+                                                *ngIf="side == 2 && backshowClose && showBackQR && !showCustomBack && showLogo">
+                                                <div>
+                                                    <label>{{'BUYNOW.MOVEVERTICALLY' | translate}}</label>
+                                                    <input type="range" [(ngModel)]="backBottom"
+                                                        (ngModelChange)="moveTop(backBottom)" min="-20" max="20"
+                                                        class="form-range custom-range">
+                                                </div>
+                                                <div>
+                                                    <label>{{'BUYNOW.MOVEHORIZONTALLY' | translate}}</label>
+                                                    <input type="range" [(ngModel)]="backRight"
+                                                        (ngModelChange)="moveLeft(backRight)" min="-20" max="20"
+                                                        class="form-range custom-range">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="side == 1">
+                            <form [formGroup]="cardForm">
+                                <input *ngIf="type == 1 || type == 2" type="email" class="customForm2"
+                                    formControlName="email" placeholder="{{'BUYNOW.CARDHOLDEREMAIL' | translate}}">
+                                <input *ngIf="type == 3 || type == 4" type="email" class="customForm2"
+                                    formControlName="email" placeholder="{{'BUYNOW.OWNEREMAIL' | translate}}">
+                                <div *ngIf="f['email'].touched && f['email'].invalid" class="error">
+                                    <!-- <div *ngIf="f['email'].errors && f['email'].errors['required']" [translate]="'BUYNOW.EMAILREQUIRED'"></div> -->
+                                    <div *ngIf="f['email'].errors && f['email'].errors['email']"
+                                        [translate]="'BUYNOW.VALIDEMAIL'"></div>
+                                </div>
+                            </form>
+                            <div class="mt-2"><span class="fw-bold">{{'BUYNOW.NOTE' | translate}}</span>
+                                {{'BUYNOW.MAKESURE' | translate}}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="my-5" *ngIf="type != 4">
+                    <button class=" btn btn-dark addBtn" (click)="buyCard()">{{'BUYNOW.SHOPNOW' | translate}}</button>
+                </div>
+                <div class="my-5" *ngIf="type == 4">
+                    <button class=" btn btn-dark addBtn" data-bs-toggle="modal"
+                        data-bs-target="#staticBackdrop">{{'BUYNOW.BUYNOW' | translate}}</button>
+                </div>
+
+                <div class="mb-5 text-center" *ngIf="type == 4"><span class="fw-bold">{{'BUYNOW.NOTE' |
+                        translate}}</span> {{'BUYNOW.UPLOADEXCEL' | translate}}</div>
+
+                <div class="fs-6 my-5 greyText"><span class="greyDot me-2"></span>{{'SHIPPINGCARD.SHIPPEDWITHIN' |
+                    translate}}</div>
+
+            </div>
+        </div>
+    </div>
+    <!-- <h4 class="text-center mb-4">{{'BUYNOW.DESCRIPTION' | translate}}</h4> -->
+    <!-- <h4 class="text-center mb-4"><span class="fw-bold">{{'BUYNOW.DESCRIPTION2' | translate}}</span> {{cardDescription}}</h4> -->
+    <div class="row">
+        <div class="col-sm-4">
+            <video class="animation" autoplay playsinline loop muted>
+                <source src="assets/buy now/stag animation 2.mp4 " type="video/mp4">
+            </video>
+        </div>
+        <div class="col-sm-7">
+            <div *ngIf="type == 1 || type == 2" class="buyNowText py-2">{{'BUYNOW.INDIVIDUALTEXT1' | translate}}</div>
+            <div *ngIf="type == 1 || type == 2" class="buyNowText py-3">{{'BUYNOW.INDIVIDUALTEXT2' | translate}}</div>
+            <div *ngIf="type == 1 || type == 2" class="buyNowText py-3">{{'BUYNOW.INDIVIDUALTEXT3' | translate}}</div>
+            <div *ngIf="type == 1 || type == 2" class="buyNowText pt-3 pb-5">{{'BUYNOW.INDIVIDUALTEXT4' | translate}}
+            </div>
+            <div *ngIf="type == 3 || type == 4" class="buyNowText py-2">{{'BUYNOW.BUSINESSTEXT1' | translate}}</div>
+            <div *ngIf="type == 3 || type == 4" class="buyNowText py-3">{{'BUYNOW.BUSINESSTEXT2' | translate}}</div>
+            <div *ngIf="type == 3 || type == 4" class="buyNowText py-3">{{'BUYNOW.BUSINESSTEXT3' | translate}}</div>
+            <div *ngIf="type == 3 || type == 4" class="buyNowText pt-3 pb-5">{{'BUYNOW.BUSINESSTEXT4' | translate}}
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>
+
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-title uploadtext text-center">{{'BUYNOW.UPLOADUSERFILE' | translate}}</div>
+            <div class="modal-body mx-3">
+                <div class="container px-5">
+                    <div class="cardx text-center p-3">
+                        <label class="hoverable" for="fileInput1">
+                            <img class="uploadImg" src="assets/buy now/upload.webp">
+                        </label>
+                        <input id="fileInput1" (change)="addFile($event)"
+                            accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                            type='file'>
+                        <h3 *ngIf="!excelName.length">{{'BUYNOW.BROWSEFILE' | translate}}</h3>
+                        <h3 *ngIf="excelName.length">{{excelName}}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer mx-3">
+                <button type="button" class="uploadFile px-5 py-3 text-white" (click)="checkUpload()"
+                    data-bs-dismiss="modal" aria-label="Close">{{'BUYNOW.UPLOADFILE' | translate}}</button>
+            </div>
+            <div class="mb-3 text-center mx-3"> <span class=""><img src="assets/download.webp" width="16px"
+                        alt=""></span> {{'BUYNOW.DOWNLOADDUMMY' | translate}} <span style="color:#2C71F6"
+                    class="text-decoration-underline point" (click)="downloadDummyFile()">{{'BUYNOW.DOWNLOAD' |
+                    translate}}</span></div>
+        </div>
+    </div>
+</div>
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

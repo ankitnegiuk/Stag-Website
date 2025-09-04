@@ -1,0 +1,46 @@
+<div class="main">
+    <app-header></app-header>
+    <div class="box1 mx-3">
+        <div class=" my-5 mx-auto">
+            <div class="loginbox"> 
+                <h4 class="loginHead pt-4 " [translate]="'LOGIN.USERLOGIN'"></h4>
+                <form [formGroup]="loginForm" class="ps-5 pe-5 pb-3">
+                    <div>
+                        <input class="customForm" type="email" formControlName="email"
+                            placeholder="{{'LOGIN.EMAIL' | translate}}">
+                        <div *ngIf="f['email'].touched && f['email'].invalid" class="error">
+                            <div *ngIf="f['email'].errors && f['email'].errors['required']"
+                                [translate]="'LOGIN.EMAILREQUIRED'"></div>
+                            <div *ngIf="f['email'].errors && f['email'].errors['email']"
+                                [translate]="'LOGIN.VALIDEMAIL'"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <input class="customForm" formControlName="password" [type]="show ? 'text' : 'password'"
+                            placeholder="{{'LOGIN.PASSWORD' | translate}}" style="position: relative;">
+                        <i *ngIf="show" (click)="togglePassword();" class="fa-sharp fa-solid fa-eye pass"></i>
+                        <i *ngIf="!show" (click)="togglePassword();" class="fa-solid fa-eye-slash pass1"></i>
+                        <div *ngIf="f['password'].touched && f['password'].invalid" class="error">
+                            <div *ngIf="f['password'].errors && f['password'].errors['required']"
+                                [translate]="'LOGIN.PASSWORDREQUIRED'"></div>
+                        </div>
+                    </div>
+                    <div class="mt-2 form-check custom-checkbox">
+                        <input type="checkbox" class="form-check-input" id="exampleCheck1" (click)="rememberMe()"
+                            [ngClass]="{'form-check-input2':checked==true}">
+                        <label class="form-check-label" for="exampleCheck1" [translate]="'LOGIN.REMEMBERME'"></label>
+
+                        <a class="form-check-label forgot" routerLink="/forgot-password"
+                            [translate]="'LOGIN.FORGOTPASSWORD'"></a>
+                    </div>
+
+                    <button type="button" class="loginBtn p-3 mt-4" (click)="login()"
+                        [translate]="'LOGIN.LOGIN'"></button>
+                    <p class="text-center mt-3" style="color:#868F96" [translate]="'LOGIN.DONTHAVE'"></p>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>

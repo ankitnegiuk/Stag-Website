@@ -1,0 +1,78 @@
+.bg {
+    background-image: url('/assets/mobile/backgroundImg.webp');
+    background-repeat: no-repeat;
+    background-color: antiquewhite;
+    background-size: cover;
+    background-position: center center;
+    height: 100vh;
+}
+
+.cover {
+    background-position: center;
+    background-size: cover;
+}
+
+.h2 {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 2rem;    
+    line-height: 38px;
+    color: #000000;
+    text-align: center;
+}
+
+.logo {
+    width: 160px;
+}
+
+.image-div{
+    margin-bottom: 1.5rem;    
+    text-align: center;
+    padding-left: 1.5rem!important;
+}
+
+.card{
+    border-radius: 20px;
+    padding-top: 1.5rem!important;
+
+}
+label {
+    font-family: "Lexend";
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.submitbtn {
+    background-color: #000000;
+    color: white !important;
+    text-transform: inherit;
+    margin-bottom: 7px;
+    margin-top: 5px;
+    border: none;
+    height: 48px;
+    border-radius: 5px;
+    outline: none;
+
+    font-family: "Lexend";
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.submitbtn:active {
+    background-color: #000000;
+    color: white !important;
+    text-transform: inherit;
+    margin-bottom: 7px;
+    margin-top: 5px;
+    border: none;
+    height: 48px;
+    border-radius: 5px;
+    outline: none;
+
+    font-family: "Lexend";
+    font-size: 20px;
+    font-weight: 600;
+
+}

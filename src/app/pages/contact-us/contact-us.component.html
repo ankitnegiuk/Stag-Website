@@ -1,0 +1,89 @@
+<div class="main">
+    <app-header (language)="languageChange($event)"></app-header>
+    <div class="container">
+        <h1 class="text-center mt-5 heading"><span class="text-white">{{'CONTACTUS.HAVESOME' | translate}}</span>
+            {{'CONTACTUS.QUESTIONS' | translate}}</h1>
+        <div class="text-center headingText">{{'CONTACTUS.FILLOUT' | translate}}</div>
+        <div class="row my-5 justify-content-center">
+            <div class="col-lg-4 col-md-4 text-center">
+                <img src="./../../../assets/contact us/envelope.webp" class="mt my-5" width="220px"
+                    alt="envelope image">
+            </div>
+            <div class="col-lg-6 col-md-6">
+                <form [formGroup]="contactUsForm">
+                    <div class="mb-3">
+                        <input type="text" class="form-control" formControlName="firstName"
+                            placeholder="{{'CONTACTUS.FIRSTNAME' | translate}}">
+                        <div *ngIf="f['firstName'].touched && f['firstName'].invalid" class="error">
+                            <div *ngIf="f['firstName'].errors && f['firstName'].errors['required']"
+                                [translate]="'CONTACTUS.FNAMEREQUIRED'"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" formControlName="lastName"
+                            placeholder="{{'CONTACTUS.LASTNAME' | translate}}">
+                        <div *ngIf="f['lastName'].touched && f['lastName'].invalid" class="error">
+                            <div *ngIf="f['lastName'].errors && f['lastName'].errors['required']"
+                                [translate]="'CONTACTUS.LNAMEREQUIRED'"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" class="form-control" formControlName="email"
+                            placeholder="{{'CONTACTUS.EMAIL' | translate}}">
+                        <div *ngIf="f['email'].touched && f['email'].invalid" class="error">
+                            <div *ngIf="f['email'].errors && f['email'].errors['required']"
+                                [translate]="'CONTACTUS.EMAILREQUIRED'"></div>
+                            <div *ngIf="f['email'].errors && f['email'].errors['email']"
+                                [translate]="'CONTACTUS.VALIDEMAIL'"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <textarea class="form-control" formControlName="message"
+                            placeholder="{{'CONTACTUS.HOWCANWEHELP' | translate}}" cols="2" rows="4"></textarea>
+                        <div *ngIf="f['message'].touched && f['message'].invalid" class="error">
+                            <div *ngIf="f['message'].errors && f['message'].errors['required']"
+                                [translate]="'CONTACTUS.MESSAGEREQUIRED'"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 form-check custom-checkbox">
+                        <input type="checkbox" class="form-check-input" [checked]="this.checked" id="termsAndCondition"
+                            (click)="toggleTermsAndCondition()" [ngClass]="{'form-check-input2':checked==true}">
+                        <label class="form-check-label">{{'CONTACTUS.IHAVEREAD' | translate}}</label>
+                        <span class="form-check-label2 point text-dark" (click)="redirect()">
+                            {{'CONTACTUS.TERMSANDCONDITIONS' | translate}}</span>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <button type="submit" class="btn btn-dark py-2" (click)="submit()"
+                            [translate]="'CONTACTUS.SENDMESSAGE'"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container mb-5">
+    <h1 class="text-center whyChosse pt-5 mt-5">{{'CONTACTUS.FAQ' | translate}}</h1>
+    <div class="accordion" id="accordionExample">
+        <div class="accordion-item" *ngFor="let item of faq; let i = index">
+            <h2 class="accordion-header" [id]="'heading'+i">
+
+                <button class="accordion-button" [ngClass]="{ 'collapsed': i != 0 }" type="button"
+                    data-bs-toggle="collapse" [attr.data-bs-target]="'#collapse'+i" aria-expanded="true"
+                    [attr.aria-controls]="'collapse'+i">
+                    {{item.title}}
+                </button>
+            </h2>
+            <div [id]="'collapse'+i" class="accordion-collapse collapse" [ngClass]="{ 'show': i == 0 }"
+                [attr.aria-labelledby]="'heading'+i" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                    {{item.description}}
+                </div>
+            </div>
+        </div>
+    </div>
+    <h1 class="text-center mt-5 headingBtm"><span class="" style="color: #B6996C;">{{'CONTACTUS.NOANS' |
+            translate}}</span> {{'CONTACTUS.CONTACTFORM' | translate}}</h1>
+</div>
+<app-footer></app-footer>

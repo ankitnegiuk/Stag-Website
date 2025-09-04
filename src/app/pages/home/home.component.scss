@@ -1,0 +1,274 @@
+.main {
+    background-image : url('./../../../assets/home page/light-wooden-background\ 2.webp');
+    background-size  : cover;
+    background-repeat: no-repeat;
+}
+
+.hero {
+    background-image : url('./../../../assets/stag gif final.gif');
+    object-fit       : cover;
+    position         : relative;
+    background-repeat: no-repeat;
+}
+
+.heading {
+    font-weight: 500;
+    font-size  : 45px;
+    line-height: 62px;
+}
+
+.download {
+    font-weight   : 500;
+    font-size     : 25px;
+    line-height   : 38px;
+    letter-spacing: 0.15em;
+}
+
+.appNeed {
+    font-weight: 500;
+    font-size  : 20px;
+    line-height: 38px;
+}
+
+.mobile {
+    max-width: 100%;
+}
+
+.header-left {
+    margin-left: 70px;
+    margin-top : 135px;
+}
+
+.dots {
+    background-image: url('./../../../assets/home page/dots.webp');
+}
+
+.whyChosse {
+    font-weight: 500;
+    font-size  : 43px;
+    line-height: 50px;
+}
+
+.whyChosseText {
+    font-weight: 350;
+    font-size  : 20px;
+    line-height: 34px;
+}
+
+.smallBox {
+    box-shadow      : rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    background-color: white;
+}
+
+.card-text {
+    font-weight: 500;
+    font-size  : 15px;
+    line-height: 28px;
+}
+
+.btn-dark {
+    font-weight     : 300 !important;
+    font-size       : 16px !important;
+    line-height     : 25px !important;
+    letter-spacing  : 2px;
+    background-color: black;
+}
+
+.section3Images {
+    width : 190px;
+    height: auto;
+}
+
+.section3Images1 {
+    width : 147px;
+    height: auto;
+}
+
+.section3Images2 {
+    width : 195px;
+    height: auto;
+}
+
+.s3-head {
+    font-weight: 500;
+    font-size  : 20px;
+    line-height: 31px;
+}
+
+.s3-text {
+    font-weight: 400;
+    font-size  : 15px;
+    line-height: 22px;
+}
+
+hr {
+    width      : 55px;
+    margin-left: 0;
+    border     : 2px solid #b6986c;
+}
+
+.cardOptionsText {
+    font-weight: 400;
+    font-size  : 15px;
+    line-height: 25px;
+    color      : #868F96;
+}
+
+.whychoose {
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.whychooseImg {
+    width: 150px;
+}
+
+.aheadBox {
+    border       : 2px solid #868F96;
+    border-radius: 10px;
+    height       : 250px;
+    padding      : 37px;
+    position     : relative;
+    margin       : auto;
+}
+
+.aheadImg {
+    max-height: 100%;
+    max-width : 100%;
+    width     : 160px !important;
+    height    : auto;
+    position  : absolute;
+    top       : 0;
+    bottom    : 0;
+    left      : 0;
+    right     : 0;
+    margin    : auto;
+}
+
+.companyBox {
+    width: 100px;
+}
+
+.accordion-button {
+    font-weight     : 400;
+    color           : black;
+    background-color: #DBDBDB !important;
+    border-radius   : 10px !important;
+}
+
+.accordion-item {
+    border: 0 !important;
+}
+
+.btm {
+    margin-bottom: 3rem !important;
+}
+
+.appIcon {
+    width: 13rem !important;
+}
+
+.borderShadow {
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+.radius {
+    border-radius: 8px;
+}
+
+@media only screen and (min-width: 0px) and (max-width: 767px) {
+    .btm {
+        margin-bottom: 2.2rem !important;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .mobile {
+        width: 350px;
+    }
+
+    .header-left {
+        margin-left: 0px;
+        text-align : center;
+        margin-top : 135px;
+    }
+
+    .box1 {
+        margin-left : auto !important;
+        margin-right: auto !important;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .mobile {
+        width: 346px !important;
+    }
+
+    .header-left {
+        margin-left: 0px;
+        margin-top : 135px;
+    }
+
+    .heading {
+        font-size: 30px;
+    }
+
+    .download {
+        font-size: 26px;
+    }
+
+    .app {
+        width: 150px !important;
+    }
+
+    .aheadImg {
+        width: 100px !important;
+    }
+
+    .whychooseImg {
+        width: 117px;
+    }
+}
+
+@media only screen and (max-width: 820px) {
+    .mobile {
+        width: 346px !important;
+    }
+
+    .header-left {
+        margin-left: 0px;
+        margin-top : 135px;
+    }
+
+    .heading {
+        font-size: 30px;
+    }
+
+    .download {
+        font-size: 26px;
+    }
+
+    .app {
+        width: 150px !important;
+    }
+}
+
+@media only screen and (max-width: 934px) {
+    .appIcon {
+        width: 11rem !important;
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+    .mobile {
+        width: 450px;
+    }
+
+    .header-left {
+        margin-left: 20px;
+        margin-top : 135px;
+    }
+
+    .app {
+        width: 200px;
+    }
+}

@@ -1,0 +1,823 @@
+<div class="baseClass" [ngClass]="{'container-fluid':addContainer == true}"
+    *ngIf="userData?.ceva==0 || !userData?.ceva ">
+    <!-- BACKGROUND IMAGE -->
+
+    <div class="bg text-center" (load)="onImageLoad($event)">
+        <img *ngIf="userData?.bannerImage" class="divImg" [src]="imgUrl + userData?.bannerImage"
+            (load)="onImageLoad($event)"
+            [ngStyle]="{background:userData?.bannerImage?'url('+imgUrl + userData?.bannerImage+')':'bg'}">
+
+        <img *ngIf="!userData?.bannerImage && banner?.bannerImage" class="divImg" [src]="imgUrl + banner?.bannerImage"
+            (load)="onImageLoad($event)"
+            [ngStyle]="{background: banner?.bannerImage ?'url('+imgUrl + banner?.bannerImage+')':'bg'}">
+
+        <img *ngIf="!userData?.bannerImage && !banner?.bannerImage" class="divImg"
+            src="../../../assets/profile/bg profile.webp" (load)="onImageLoad($event)">
+    </div>
+
+    <div>
+        <img *ngIf="userData?.profileImage" class="profileImg" [src]="imgUrl+userData?.profileImage" alt="">
+        <img *ngIf="!userData?.profileImage" class="profileImg" src="../../../assets/images/logo.webp" alt="">
+    </div>
+    <div class="container mt-2" *ngIf="data == false">
+        <div class="card mx-2">
+            <h2 class="p-2 mt-3 profileName" *ngIf="emailProflieExists == true">Your card is not active. Enter the 4
+                digit password sent to your email
+                address.
+            </h2>
+            <h2 class="p-2 mt-3 profileName" *ngIf="emailProflieExists == false">Hey there! <img src="assets/star.webp"
+                    alt="" height="25px"> It looks like this STAG card is waiting for its owner. To make the most out of
+                it, simply update your profile and you'll be ready to shine. Need help? Our team's always here for you!
+            </h2>
+        </div>
+    </div>
+    <div *ngIf="data == true">
+        <h2 class="text-center profileName mx-2 mt-2">{{userData?.firstName}} {{userData?.lastName}}</h2>
+        <h3 class="profileText text-center mx-2 mt-2">{{userData?.jobPosition}}</h3>
+        <h3 *ngIf="userData?.companyName" class="profileText text-center mx-2 mt-2">{{userData?.companyName}}</h3>
+
+        <div class="text-center mt-2">
+            <button class="btn btn-secondary" id="downloadButtonFunction" (click)="saveContact()">Save In
+                Contacts</button>
+        </div>
+        <div class="container mt-2">
+            <div class="row">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card pt-2 pb-2 ps-2 pe-2">
+                        <div class="my-1 inline" *ngIf="bio?.length > 0"><span class="me-3"><i
+                                    class="fa-solid fa-circle-info"></i></span> <span class="bio"
+                                [innerText]="bio"></span>
+                        </div>
+                        <div class="my-1 inline" *ngIf="phoneNumber?.length > 0"><span class="me-3"><i
+                                    class="fa-solid fa-phone"></i></span><span
+                                class="bio">{{userData?.phoneNumber}}</span>
+                        </div>
+                        <div class="my-1 inline" *ngIf="alternatePhoneNumber?.length > 0"><span class="me-3"
+                                style="margin-left: 15px;"></span><span
+                                class="bio">{{userData?.alternatePhoneNumber}}</span></div>
+                        <div class="my-1 inline" *ngIf="location?.length > 0"><span class="me-3"><i
+                                    class="fa-solid fa-location-dot marRight"></i></span><span class="bio"
+                                [innerText]="location"></span></div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div *ngIf="userData?.socialLinks?.length > 0" class="row box my-3">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="social heading fw-bold">Social Media Links</div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="userData?.alternateEmail != undefined">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Email(userData?.alternateEmail);">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/email.png" alt=""></span>&nbsp; Email</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="userData?.alternateEmail == undefined  && userData?.email?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Email(userData?.email);">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/email.png" alt=""></span>&nbsp; Email</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="instagramLink?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Instagram();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/instagram.png" alt=""></span>&nbsp; Instagram
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+
+            <div class="row mt-2" *ngIf="facebookLink?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Facebook();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/facebook.png" alt=""></span>&nbsp; Facebook
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="whatsappLink?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="WhatsApp();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/whatsapp.png" alt=""></span>&nbsp; Whatsapp
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="tiktokLink?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Tiktok();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/tik-tok.png" alt=""></span>&nbsp; Tiktok</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="linkedin?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="linkedIn();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/linkedin.png" alt=""></span>&nbsp; LinkedIn
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="paypal?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="payPal();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/paypal.png" alt=""></span>&nbsp; Paypal</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="twitter?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Twitter1();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/twitter.png" alt=""></span>&nbsp; Twitter</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="spotify?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Spotify1();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/spotify.png" alt=""></span>&nbsp; Spotify</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="pinterest?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Pinterest();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/pinterest.png" alt=""></span>&nbsp; Pinterest
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="soundcloud?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Soundcloud();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/soundcloud.png" alt=""></span>&nbsp; Soundcloud
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="discord?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Discord();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/discord.png" alt=""></span>&nbsp; Discord</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="twich?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Twich();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/twitch.png" alt=""></span>&nbsp; Twich</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="bookingcom?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Booking();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/booking.com.png" alt=""></span>&nbsp;
+                            Booking.com
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="tripadvisor?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Tripadvisor();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/tripadvisor.png" alt=""></span>&nbsp;
+                            Tripadvisor
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="airbnb?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Airbnb();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/airbnb.png" alt=""></span>&nbsp; Airbnb</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="onlyfans?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Onlyfans();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/onlyfan.png" alt=""></span>&nbsp; Onlyfans
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="reddit?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Reddit();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/reddit.png" alt=""></span>&nbsp; Reddit</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="myspace?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Myspace();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/my space.png" alt=""></span>&nbsp; Myspace
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="snapchat?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard point p-2" (click)="Snapchat();">
+                        <div class="socialMedia"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons/snapchat.png" alt=""></span>&nbsp; Snapchat
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div *ngIf="userData?.websiteLinks?.length > 0" class="row box mt-3 mb-2">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class=" heading fw-bold">Website Links</div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+
+            <div class="row mt-2" *ngFor="let site of userData?.websiteLinks">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard p-2">
+                        <div class="socialMedia"><span (click)="website(site?.link)" class="point"><i
+                                    class="fa-sharp fa-solid fa-globe sIcon"></i> &nbsp;&nbsp;{{site?.link}}</span> <i
+                                (click)="copyText(site?.link)" class="fa-regular point fa-clone sIcon"
+                                style="float: right;"></i></div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div *ngIf="userData?.uploadedPdfs?.length > 0" class="row mt-3">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <span class="heading fw-bold">PDF file</span> <span (click)="downloadPdf();" class="fs-6 point"
+                        style="float: right;"> <img src="./../../../assets/download.webp" class="mb-1 sIcon" alt="">
+                        Download</span>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div *ngIf="userData?.uploadedPdfs?.length > 0" class="row mt-2">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card socialCard p-2 point" (click)="downloadPdf();">
+                        <div class="socialMedia">
+                            <div class="inline"><img src="./../../../assets/pdf.webp" height="26px" class="sIcon me-1"
+                                    alt=""> &nbsp;&nbsp;{{pdfData?.fileName}}</div>
+                        </div>
+                        <div class="marlef" style="color: #868F96;">{{pdfData?.fileSize | number :'1.2-2'}} MB</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div *ngIf="userData?.isBannerOpen == 1">
+                <div class="row mt-3" *ngIf="userData?.openingHour?.length > 0">
+                    <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                    <div class="col-sm-6 col-md-6 col-lg-10">
+                        <div class="ms-1 heading fw-bold">Availability hours</div>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                </div>
+
+                <div class="row p-3" *ngIf="userData?.openingHour?.length > 0">
+                    <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                    <div class="col-sm-6 col-md-6 col-lg-10 m-auto card">
+                        <table class="table table-borderless">
+                            <thead>
+                                <tr class="thSize">
+                                    <th style="width: 41%">Days</th>
+                                    <th class="text-center">From</th>
+                                    <th class="text-center">To</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="tdSize" *ngFor="let item of userData?.openingHour">
+                                    <td>{{item.day}}</td>
+                                    <td class="capitalize text-center">{{item.from}}</td>
+                                    <td class="capitalize text-center">{{item.to}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 mb-2">
+                <a class=" text-decoration-none text-dark" href="https://stagnfc.com/#/" target="_blank">
+                    <span>Powered by </span>
+                    <img src="./../../../assets/profile/powered.webp" class="poweredLogo" alt=""> </a>
+            </div>
+
+            <br>
+
+        </div>
+    </div>
+</div>
+
+<!-- Ceva template Starts From Here -->
+
+<div class="baseClass" [ngClass]="{'container-fluid':addContainer == true}" *ngIf="userData?.ceva==1">
+    <div class="bg text-center" (load)="onImageLoad($event)">
+        <img *ngIf="userData?.bannerImage" class="divImg" [src]="imgUrl + userData?.bannerImage"
+            (load)="onImageLoad($event)"
+            [ngStyle]="{background:userData?.bannerImage?'url('+imgUrl + userData?.bannerImage+')':'bg'}">
+
+        <img *ngIf="!userData?.bannerImage && banner?.bannerImage" class="divImg" [src]="imgUrl + banner?.bannerImage"
+            (load)="onImageLoad($event)"
+            [ngStyle]="{background:banner?.bannerImage?'url('+imgUrl + banner?.bannerImage+')':'bg'}">
+
+        <img *ngIf="!userData?.bannerImage && !banner?.bannerImage" class="divImg"
+            src="../../../assets/profile/cevaImage.webp" (load)="onImageLoad($event)">
+
+    </div>
+
+    <div>
+        <img *ngIf="userData?.profileImage" class="profileImg" [src]="imgUrl+userData?.profileImage" alt="">
+        <img *ngIf="!userData?.profileImage" class="profileImg" src="/assets/images/CEVALogo.png" alt="">
+    </div>
+    <div class="container mt-2" *ngIf="data == false">
+        <div class="card mx-2">
+            <h2 class="p-2 mt-3 profileName" *ngIf="emailProflieExists == true">Your card is not active. Enter the 4
+                digit password sent to your email
+                address.
+            </h2>
+            <h2 class="p-2 mt-3 profileName" *ngIf="emailProflieExists == false">Hey there! <img src="assets/star.webp"
+                    alt="" height="25px"> It looks like this STAG card is waiting for its owner. To make the most out of
+                it, simply update your profile and you'll be ready to shine. Need help? Our team's always here for you!
+            </h2>
+        </div>
+    </div>
+    <div *ngIf="data == true">
+        <h2 class="text-center profileName1 mx-2 mt-2">{{userData?.firstName}} {{userData?.lastName}}</h2>
+        <h3 class="profileName1 text-center mx-2 mt-2">{{userData?.jobPosition}}</h3>
+        <h3 *ngIf="userData?.companyName" class="profileName1 text-center mx-2 mt-2">{{userData?.companyName}}</h3>
+
+        <div class="text-center mt-2">
+            <button class="btn btn-secondary1" id="downloadButtonFunction" (click)="saveContact()">Save In
+                Contacts</button>
+        </div>
+        <div class="container mt-2">
+            <div class="row">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card pt-2 pb-2 ps-2 pe-2">
+                        <div class="my-1 inline" *ngIf="bio?.length > 0"><span class="me-3"><i
+                                    class="fa-solid fa-circle-info"></i></span> <span class="bio"
+                                [innerText]="bio"></span>
+                        </div>
+                        <div class="my-1 inline" *ngIf="phoneNumber?.length > 0"><span class="me-3"><i
+                                    class="fa-solid fa-phone"></i></span><span
+                                class="bio">{{userData?.phoneNumber}}</span>
+                        </div>
+                        <div class="my-1 inline" *ngIf="alternatePhoneNumber?.length > 0"><span class="me-3"
+                                style="margin-left: 15px;"></span><span
+                                class="bio">{{userData?.alternatePhoneNumber}}</span></div>
+                        <div class="my-1 inline" *ngIf="location?.length > 0"><span class="me-3"><i
+                                    class="fa-solid fa-location-dot marRight"></i></span><span class="bio"
+                                [innerText]="location"></span></div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div *ngIf="userData?.socialLinks?.length > 0" class="row box my-3">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="social heading1 fw-bold">Social Media Links</div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="userData?.alternateEmail != undefined">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Email(userData?.alternateEmail);">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/email.png" alt=""></span>&nbsp; Email</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="userData?.alternateEmail == undefined  && userData?.email?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Email(userData?.email);">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/email.png" alt=""></span>&nbsp; Email</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="instagramLink?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Instagram();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/instagram.png" alt=""></span>&nbsp; Instagram
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+
+            <div class="row mt-2" *ngIf="facebookLink?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Facebook();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/facebook.png" alt=""></span>&nbsp; Facebook
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="whatsappLink?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="WhatsApp();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/whatsapp.png" alt=""></span>&nbsp; Whatsapp
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="tiktokLink?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Tiktok();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/tik-tok.png" alt=""></span>&nbsp; Tiktok</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="linkedin?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="linkedIn();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/linkedin.png" alt=""></span>&nbsp; LinkedIn
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="paypal?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="payPal();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/paypal.png" alt=""></span>&nbsp; Paypal</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="twitter?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Twitter1();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/twitter.png" alt=""></span>&nbsp; Twitter
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="spotify?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Spotify1();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/spotify.png" alt=""></span>&nbsp; Spotify
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="pinterest?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Pinterest();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/pinterest.png" alt=""></span>&nbsp; Pinterest
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="soundcloud?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Soundcloud();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/soundcloud.png" alt=""></span>&nbsp;
+                            Soundcloud
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="discord?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Discord();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/discord.png" alt=""></span>&nbsp; Discord
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="twich?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Twich();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/twitch.png" alt=""></span>&nbsp; Twich</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="bookingcom?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Booking();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/booking.com.png" alt=""></span>&nbsp;
+                            Booking.com
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="tripadvisor?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Tripadvisor();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/tripadvisor.png" alt=""></span>&nbsp;
+                            Tripadvisor
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="airbnb?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Airbnb();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/airbnb.png" alt=""></span>&nbsp; Airbnb</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="onlyfans?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Onlyfans();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/onlyfan.png" alt=""></span>&nbsp; Onlyfans
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="reddit?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Reddit();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/reddit.png" alt=""></span>&nbsp; Reddit</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="myspace?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Myspace();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/my space.png" alt=""></span>&nbsp; Myspace
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div class="row mt-2" *ngIf="snapchat?.length > 0">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard point p-2" (click)="Snapchat();">
+                        <div class="socialMedia1"><span><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/snapchat.png" alt=""></span>&nbsp; Snapchat
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div *ngIf="userData?.websiteLinks?.length > 0" class="row box mt-3 mb-2">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class=" heading1 fw-bold">Website Links</div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+
+            <div class="row mt-2" *ngFor="let site of userData?.websiteLinks">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard p-2">
+                        <div class="socialMedia1"><span (click)="website(site?.link)" class="point"><img class="sIcon"
+                                    src="./../../../assets/profile/icons1/Globe.png"
+                                    alt="">&nbsp;&nbsp;{{site?.link}}</span> <i (click)="copyText(site?.link)"
+                                class="fa-regular point fa-clone sIcon" style="float: right;"></i></div>
+
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div *ngIf="userData?.uploadedPdfs?.length > 0" class="row mt-3">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <span class="heading1 fw-bold">PDF file</span> <span (click)="downloadPdf();" class="fs-6 point"
+                        style="float: right;"> <img src="./../../../assets/download.webp" class="mb-1 sIcon" alt="">
+                        Download</span>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div *ngIf="userData?.uploadedPdfs?.length > 0" class="row mt-2">
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                <div class="col-sm-6 col-md-6 col-lg-10">
+                    <div class="card1 socialCard p-2 point" (click)="downloadPdf();">
+                        <div class="socialMedia1">
+                            <div class="inline"><img src="./../../../assets/pdf.webp" height="26px" class="sIcon me-1"
+                                    alt=""> &nbsp;&nbsp;{{pdfData?.fileName}}</div>
+                        </div>
+                        <div class="marlef" style="color: #868F96;">{{pdfData?.fileSize | number :'1.2-2'}} MB</div>
+                    </div>
+                </div>
+                <div class="col-sm-3 col-md-3 col-lg-1"></div>
+            </div>
+
+            <div *ngIf="userData?.isBannerOpen == 1">
+                <div class="row mt-3" *ngIf="userData?.openingHour?.length > 0">
+                    <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                    <div class="col-sm-6 col-md-6 col-lg-10">
+                        <div class="ms-1 heading1 fw-bold">Availability hours</div>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                </div>
+
+                <div class="row p-3" *ngIf="userData?.openingHour?.length > 0">
+                    <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                    <div class="col-sm-6 col-md-6 col-lg-10 m-auto card">
+                        <table class="table table-borderless">
+                            <thead>
+                                <tr class="thSize">
+                                    <th style="width: 41%">Days</th>
+                                    <th class="text-center">From</th>
+                                    <th class="text-center">To</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="tdSize" *ngFor="let item of userData?.openingHour">
+                                    <td>{{item.day}}</td>
+                                    <td class="capitalize text-center">{{item.from}}</td>
+                                    <td class="capitalize text-center">{{item.to}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-1"></div>
+                </div>
+            </div>
+            <div class="text-center mt-4 mb-2">
+            </div>
+
+            <br>
+        </div>
+    </div>
+</div>
+
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

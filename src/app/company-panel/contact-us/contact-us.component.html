@@ -1,0 +1,16 @@
+<div class="container-fluid mt-5" style="min-height: 100vh;">
+    <form [formGroup]="contactUsForm">
+        <div class="mb-3">
+            <textarea class="form-control" formControlName="message" placeholder="{{'COMPANYPANEL.HOWCAN' | translate}}" cols="2" rows="4"></textarea>
+            <div *ngIf="f['message'].touched && f['message'].invalid" class="error">
+                <div *ngIf="f['message'].errors && f['message'].errors['required']">{{'COMPANYPANEL.MESSAGEREQ' | translate}}</div>
+            </div>
+        </div>
+        <div>
+            <button type="submit" class="btn btn-dark py-2" (click)="contactUs()">{{'COMPANYPANEL.SENDMESSAGE' | translate}}</button>
+        </div>
+    </form>
+</div>
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

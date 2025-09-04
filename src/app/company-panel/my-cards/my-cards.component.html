@@ -1,0 +1,405 @@
+<div class="container-fluid mt-5" style="min-height: 100vh;"
+    *ngIf="activeCards?.length == 0">
+    <div class="row mt-5 mb-4 justify-content-center">
+        <div class="col-sm-10 noData text-center">
+            <h1 class="my-5">{{'COMPANYPANEL.NORECORD' | translate}}</h1>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="row" *ngIf="activeCards?.length > 0">
+        <div class="col-sm-4 mb-3"
+            *ngFor="let item of activeCards | paginate: {itemsPerPage: 9, currentPage: pageNo, totalItems: total}, let i = index">
+            <div class="card">
+                <!-- [ngStyle]="{'background-image':  'url(' + companyBanner  + ')' }"-->
+                <div class="bg"
+                    [ngStyle]="{'background-image': item?.userDetails[0]?.bannerImage ? 'url(' + imgUrl + item?.userDetails[0]?.bannerImage  + ')' : 'url(' + companyBanner  + ')'}">
+                    <div class="btnPosition">
+                        <button class="btn toggleBtn"
+                            [matMenuTriggerFor]="menu3"><b>.</b> <br><b>.</b>
+                            <br><b>.</b></button>
+                        <mat-menu #menu3="matMenu">
+                            <button *ngIf="item.role == 1" mat-menu-item
+                                (click)="makeManagerAsManager(item._id,item.role)">{{'COMPANYPANEL.MAKEMANAGER'
+                                |
+                                translate}}</button>
+                            <button *ngIf="item.role == 2" mat-menu-item
+                                (click)="makeManagerAsManager(item._id,item.role)">{{'COMPANYPANEL.REMOVEMANAGER'
+                                |
+                                translate}}</button>
+                            <button mat-menu-item
+                                (click)="confirmDelete(item._id)"
+                                data-bs-toggle="modal"
+                                data-bs-target="#confirmDelete">{{'COMPANYPANEL.DELETE'
+                                | translate}}</button>
+                            <button mat-menu-item
+                                (click)="redirectToEditUser(item?.userDetails[0]?._id)">{{'COMPANYPANEL.EDITUSER'
+                                |
+                                translate}}</button>
+                        </mat-menu>
+                    </div>
+                </div>
+                <div>
+                    <img
+                        *ngIf="!item?.userDetails[0]?.profileImage && ( !this.companyData?.ceva || this.companyData?.ceva.length <=0 || this.companyData?.ceva == 0 )"
+                        class="profileImg"
+                        [src]="companyLogo" alt="profile image">
+
+                    <img
+                        *ngIf="!item?.userDetails[0]?.profileImage && this.companyData?.ceva == 1"
+                        class="profileImg1"
+                        [src]="companyLogo" alt="profile image">
+
+                    <img *ngIf="item?.userDetails[0]?.profileImage"
+                        class="profileImg"
+                        [src]="imgUrl+item?.userDetails[0].profileImage"
+                        alt="profile image">
+                </div>
+
+                <div class="text-center profileName mt-1">{{item?.userDetails[0]?.firstName}}
+                    {{item?.userDetails[0]?.lastName}}</div>
+                <div class="profileText text-center">{{item?.userDetails[0]?.jobPosition}}</div>
+                <hr>
+                <div class="mx-3">
+                    <div class="profileText">{{'COMPANYPANEL.CONTACTINFO' |
+                        translate}}</div>
+                    <div class="my-2">
+                        <div class="row grey">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <div class="info">
+                                    <div class="row my-2"
+                                        *ngIf="item?.userDetails[0]?.bio">
+                                        <div class="col-sm-1"><i
+                                                class="fa-solid fa-circle-info"></i></div>
+                                        <div class="col-sm-10">
+                                            <!-- <div class="card-text" [innerText]="item?.userDetails[0]?.bio"></div> -->
+
+                                            <!-- ******************* READ MORE BIO CODE ON THE BASIS OF CHARACTERS START ******************* -->
+                                            <!-- <div class="card-text" *ngIf="!item.showFullBio" [innerText]="getShortBio(item)"></div>
+                                                <div class="card-text" *ngIf="item.showFullBio" [innerText]="item?.userDetails[0]?.bio"></div>
+                                                <div class="readMoreBtn mb-1" *ngIf="item.showFullBio" (click)="hideFullBio(item)">{{'COMPANYPANEL.READLESS' | translate}}</div>
+                                                <div class="readMoreBtn mb-1" *ngIf="!item.showFullBio" (click)="showFullBio(item)">{{'COMPANYPANEL.READMORE' | translate}}</div> -->
+                                            <!-- ******************* READ MORE BIO CODE ON THE BASIS OF CHARACTERS END ******************* -->
+
+                                            <!-- ******************* READ MORE BIO CODE ON THE BASIS OF LINES START ******************* -->
+                                            <div
+                                                [innerText]="getFormattedBio(item)"></div>
+                                            <div class="readMoreBtn"
+                                                *ngIf="shouldShowReadMore(item)"
+                                                (click)="toggleShowFullBio(item)">Read
+                                                {{ item.showFullBio ? 'Less' :
+                                                'More' }}</div>
+                                            <!-- ******************* READ MORE BIO CODE ON THE BASIS OF LINES END ******************* -->
+
+                                        </div>
+                                    </div>
+                                    <div class="row my-2"
+                                        *ngIf="item?.userDetails[0]?.phoneNumber">
+                                        <div class="col-sm-1"><i
+                                                class="fa-solid fa-phone"></i></div>
+                                        <div class="col-sm-10">
+                                            <div class="card-text">{{item?.userDetails[0]?.phoneNumber}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row my-2"
+                                        *ngIf="item?.userDetails[0]?.city">
+                                        <div class="col-sm-1"><i
+                                                class="fa-solid fa-location-dot"></i></div>
+                                        <div class="col-sm-10">
+                                            <div class="card-text"
+                                                [innerText]="item?.userDetails[0]?.city"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="item?.socialLinks.length > 0" class="row">
+                    <div class="mx-3 mb-3 profileText">{{'COMPANYPANEL.SOCIALMEDIA'
+                        | translate}}</div>
+                </div>
+                <div class="mainBox mx-3">
+                    <div *ngFor="let data of item?.socialLinks">
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Instagram'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/instagram.png"
+                                            width="30px" class="mb-1" alt></span>
+                                    <div>Instagram</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Facebook'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/facebook.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Facebook</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'WhatsApp'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink('https://wa.me/'+data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/whatsapp.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Whatsapp</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Tiktok'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/tik-tok.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Tiktok</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'LinkedIn'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/linkedin.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>LinkedIn</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'PayPal'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/paypal.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Paypal</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Twitter'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/twitter.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Twitter</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Spotify'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/spotify.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Spotify</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Pinterest'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/pinterest.png"
+                                            width="30px" class="mb-1" alt></span>
+                                    <div>Pinterest</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Soundcloud'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/soundcloud.png"
+                                            width="30px" class="mb-1" alt></span>
+                                    <div>Soundcloud</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Discord'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/discord.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Discord</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Twitch'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/twitch.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Twich</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Booking.com'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/booking.com.png"
+                                            width="30px" class="mb-1" alt></span>
+                                    <div>Booking.com</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Tripadvisor'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/tripadvisor.webp"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Tripadvisor</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Airbnb'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/airbnb.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Airbnb</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Onlyfans'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/onlyfan.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Onlyfans</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Reddit'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/reddit.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Reddit</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Myspace'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/my space.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Myspace</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="socailLinkBox"
+                            *ngIf="data?.type == 'Snapchat'">
+                            <div class="point px-3 mb-1"
+                                (click)="openLink(data?.link);">
+                                <div class="socialMedia"><span><img
+                                            src="assets/profile/icons/snapchat.png"
+                                            width="30px"
+                                            class="mb-1" alt></span>
+                                    <div>Snapchat</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <pagination-controls class="pagination"
+            (pageChange)="pageChange($event)"></pagination-controls>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="confirmDelete" data-bs-backdrop="static"
+    data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h1 class="text-center"
+                    [translate]="'COMPANYPANEL.CONFIRMDELETETEXT'"></h1>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-dark large"
+                    data-bs-dismiss="modal"
+                    [translate]="'HEADER.NO'"></button>
+                <button type="button" class="btn btn-dark large"
+                    (click)="deleteCard(cardId);" data-bs-dismiss="modal"
+                    [translate]="'HEADER.YES'"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff"
+    type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

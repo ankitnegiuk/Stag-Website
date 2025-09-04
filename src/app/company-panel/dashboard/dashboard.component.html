@@ -1,0 +1,85 @@
+<div class="baseClass" style="min-height: 100vh;">
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-evenly">
+            <div class="col-sm-4 col-md-4 topMargin">
+                <div class="totalBox fix px-4 pt-3">
+                    <div class="row justify-content-between imga">
+                        <div class="col-sm-4 col-md-4 col-lg-4 text-center" style="display: contents;">
+                            <div class="card1 p-1" style="display: inline-block;">
+                                <img src="./../../../assets/company panel/total card.webp" alt="total card"
+                                    width="35px">
+                            </div>
+                            <img src="./../../../assets/company panel/total card line.webp" alt="total card line"
+                                width="45px">
+                        </div>
+                    </div>
+                    <div class="my-3"><b>{{'COMPANYPANEL.TOTALCARDS' | translate}}</b></div>
+                    <div class="fw-bolder fs-2">{{dashBoardData?.totalCards}}</div>
+                    <hr>
+                </div>
+            </div>
+            <div class="col-sm-4 col-md-4 topMargin1">
+                <div class="totalBox fix px-4 pt-3">
+                    <div class="row justify-content-between imga">
+                        <div class="col-sm-4 col-md-4 col-lg-4 text-center" style="display: contents;">
+                            <div class="card1 p-2" style="display: inline-block;"><img
+                                    src="./../../../assets/company panel/active.webp" alt="active img" width="30px"
+                                    class="mb-1">
+                            </div>
+                            <img src="./../../../assets/company panel/active line.webp" alt="active line img"
+                                width="45px">
+                        </div>
+                    </div>
+                    <div class="my-3"><b>{{'COMPANYPANEL.ACTIVECARDS' | translate}}</b></div>
+                    <div class="fw-bolder fs-2">{{dashBoardData?.active}}</div>
+                    <hr>
+                </div>
+            </div>
+            <div class="col-sm-4 col-md-4 topMargin1">
+                <div class="totalBox fix px-4 pt-3">
+                    <div class="row justify-content-between imga">
+                        <div class="col-sm-4 col-md-4 col-lg-4 text-center" style="display: contents;">
+                            <div class="card1 p-2" style="display: inline-block;"><img
+                                    src="./../../../assets/company panel/inactive.webp" alt="inactive img" width="20px">
+                            </div>
+                            <img src="./../../../assets/company panel/inactive line.webp" alt="inactive line img"
+                                width="45px">
+                        </div>
+                    </div>
+                    <div class="my-3"><b>{{'COMPANYPANEL.INACTIVECARDS' | translate}}</b></div>
+                    <div class="fw-bolder fs-2">{{dashBoardData?.inactive}}</div>
+                    <hr>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid mt-3">
+        <div class="card px-4 pt-3">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2 class="mt-2">{{'COMPANYPANEL.CARDUSING' | translate}}</h2>
+                </div>
+                <div class="col-sm-3">
+                </div>
+                <div class="col-sm-3">
+                    <div>
+                        <input matInput class="form-control datePicker" [(ngModel)]="dateRange" [max]="maxDate"
+                            (ngModelChange)="dateSearchFilter(dateRange)" [owlDateTime]="dt1" [selectMode]="'range'"
+                            [owlDateTimeTrigger]="dt1" placeholder="{{'COMPANYPANEL.SELECTRANGE' | translate}}">
+                        <owl-date-time [pickerType]="'calendar'" #dt1></owl-date-time>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <!-- charts -->
+                <apx-chart [series]="chartOptions?.series" [chart]="chartOptions?.chart" [xaxis]="chartOptions?.xaxis"
+                    [stroke]="chartOptions?.stroke" [tooltip]="chartOptions?.tooltip"
+                    [dataLabels]="chartOptions?.dataLabels"></apx-chart>
+            </div>
+        </div>
+    </div>
+</div>
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-circus">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

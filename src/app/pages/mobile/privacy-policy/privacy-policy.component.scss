@@ -1,0 +1,63 @@
+.bg {
+    background-image: url('/assets/mobile/backgroundImg.webp');
+    background-repeat: no-repeat;
+    background-color: antiquewhite;
+}
+
+.cover {
+    background-position: center;
+    background-size: cover;
+}
+
+
+
+table,
+th,
+td {
+    background-color: antiquewhite;
+    border: 1px solid black !important;
+    font-style: normal;
+    // font-weight: 400;
+    // font-size: 15px;
+    line-height: 25px;
+    /* identical to box height */
+    letter-spacing: 0.03em;
+}
+
+
+.tdHeading1 {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.tdBody {
+    border: 1px solid black !important;
+    font-style: normal;
+    font-size: 14px;
+}
+
+
+.tablePTag {
+    margin-bottom: 0px;
+}
+
+.tdClass1 {
+    min-width: 300px !important;
+    max-width: 300px !important;
+}
+
+.tdClass2{
+    min-width: 500px !important;
+    max-width: 500px !important;
+}
+
+
+// .tdClass1MB {
+//     min-width: 250px !important;
+//     max-width: 250px !important;
+// }
+
+// .tdClass2MB{
+//     min-width: 250px !important;
+//     max-width: 250px !important;
+// }
